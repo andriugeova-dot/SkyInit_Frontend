@@ -7,7 +7,9 @@ import { BACKEND_URL } from "../../utils/config";
  * (imagenes de /uploads y llamadas fetch de los paneles) sin URLs fijas.
  */
 const CABECERAS_IDA = ["cookie", "content-type", "accept", "authorization"];
-const CABECERAS_VUELTA = ["content-type", "cache-control", "etag", "last-modified", "content-length", "retry-after"];
+// No se copia "content-length": en Render la respuesta del backend llega comprimida y fetch la
+// descomprime, asi que el tamano original ya no coincide y el navegador cortaria el cuerpo.
+const CABECERAS_VUELTA = ["content-type", "cache-control", "etag", "last-modified", "retry-after"];
 
 export const ALL: APIRoute = async ({ request, params, url, clientAddress }) => {
   const ruta = params.path ?? "";
