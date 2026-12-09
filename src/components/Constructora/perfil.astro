@@ -3,280 +3,361 @@ import "../funciones/funciones.css";
 import "./perfil.css";
 import "./constructora.css";
 import CambiarPassword from "../funciones/CambiarPassword.astro";
+import NotifModalPanel from "../funciones/NotifModalPanel.astro";
 ---
 
 <div class="co-page co-perfil-page">
   <header class="co-hero">
     <div class="co-hero-info">
       <div class="co-hero-tags">
-        <span class="co-hero-tag"><i class="bi bi-building" aria-hidden="true"></i> Perfil empresarial</span>
+        <span class="co-hero-tag">
+          <i class="bi bi-building" aria-hidden="true"></i> Perfil empresarial
+        </span>
       </div>
       <h1>Perfil de la constructora</h1>
-      <p>Administra el logo, datos de contacto, inmobiliarias asociadas y contraseña.</p>
+      <p>
+        Administra el logo, datos de contacto, inmobiliarias asociadas y
+        contraseña.
+      </p>
     </div>
     <div class="co-hero-acc">
-      <a class="co-hero-btn co-hero-btn--sec" href="/constructora"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al panel</a>
+      <a class="co-hero-btn co-hero-btn--sec" href="/constructora">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al panel
+      </a>
+      <NotifModalPanel />
     </div>
   </header>
 
   <div id="alerta" class="alerta d-none" role="alert"></div>
 
-  <div class="co-perfil-grid">
-    <!-- Tarjeta lateral de identidad / LOGO -->
-    <aside class="co-card logo-card">
-      <div class="co-card-head" style="width:100%">
-        <div class="co-card-titulo">
-          <div class="co-card-ico co-card-ico--oro"><i class="bi bi-image-fill" aria-hidden="true"></i></div>
-          <div>
-            <h2>Logo</h2>
-            <small>Imagen visible en el catálogo.</small>
+  <section class="co-card co-perfil-banner" aria-label="Resumen empresarial">
+    <div class="co-perfil-banner-top">
+      <div class="co-perfil-banner-id">
+        <div class="co-perfil-avatar logo-preview">
+          <img id="logoImg" src="" alt="Logo de constructora" class="d-none" />
+          <div id="logoPlaceholder" class="logo-placeholder">CO</div>
+        </div>
+        <div class="co-perfil-banner-meta">
+          <div class="co-perfil-banner-name">
+            <strong id="coNombreVista">Constructora</strong>
+            <span class="fn-chip fn-chip--pend">Empresa socia</span>
           </div>
+          <small class="fn-muted">Imagen y datos visibles en el catálogo de proyectos</small>
         </div>
       </div>
-      <div class="logo-preview">
-        <img id="logoImg" src="" alt="Logo" class="d-none" />
-        <div id="logoPlaceholder" class="logo-placeholder">Sin logo</div>
-      </div>
-      <label class="btn-file">
-        <i class="bi bi-upload" aria-hidden="true"></i> Elegir imagen
-        <input type="file" id="inputLogo" accept="image/jpeg,image/png,image/webp" hidden />
-      </label>
-      <button type="button" class="btn btn-primary" id="btnSubirLogo" disabled>
-        Subir logo
-      </button>
-      <p class="hint">JPG, PNG o WebP · máx. 5 MB</p>
-    </aside>
 
-    <!-- Formularios de datos y contraseña -->
-    <div class="co-stack">
-      <article class="co-card">
-        <div class="co-card-head">
-          <div class="co-card-titulo">
-            <div class="co-card-ico"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
-            <div>
-              <h2>Datos de la constructora</h2>
-              <small>Actualiza la información pública y de contacto.</small>
-            </div>
-          </div>
-        </div>
-        <form id="formPerfil">
-          <div class="campo">
-            <label for="nombre">Nombre *</label>
-            <input type="text" id="nombre" name="nombre" required />
-          </div>
-
-          <div class="campo">
-            <label for="descripcion">Descripción *</label>
-            <textarea id="descripcion" name="descripcion" rows="3" required></textarea>
-          </div>
-
-          <div class="fila">
-            <div class="campo">
-              <label for="contacto">Contacto</label>
-              <input type="text" id="contacto" name="contacto" />
-            </div>
-            <div class="campo">
-              <label for="telefono">Teléfono</label>
-              <input
-                type="text"
-                id="telefono"
-                name="tel_constructora_sky"
-                autocomplete="off"
-                data-lpignore="true"
-              />
-            </div>
-          </div>
-
-          <div class="fila">
-            <div class="campo">
-              <label for="correo">Correo</label>
-              <input type="email" id="correo" name="correo" disabled readonly autocomplete="off" />
-            </div>
-            <div class="campo">
-              <label for="ciudad">Ciudad</label>
-              <input type="text" id="ciudad" name="ciudad" disabled readonly />
-            </div>
-          </div>
-
-          <div class="campo inmo-section">
-            <label>Inmobiliarias asociadas</label>
-            <div id="lista-inmobiliarias" class="inmo-list"></div>
-          </div>
-          <button type="submit" class="btn btn-primary" id="btnGuardar">
-            Guardar cambios
+      <div class="co-perfil-banner-acc">
+        <div class="co-perfil-banner-btns">
+          <label class="co-hero-btn co-hero-btn--sec co-btn-compact" for="inputLogo">
+            <i class="bi bi-upload" aria-hidden="true"></i> Elegir logo
+          </label>
+          <input type="file" id="inputLogo" accept="image/jpeg,image/png,image/webp" hidden />
+          <button type="button" class="co-hero-btn co-btn-compact" id="btnSubirLogo" disabled>
+            Subir logo
           </button>
-        </form>
-      </article>
-
-      <div class="co-perfil-pw">
-        <CambiarPassword />
+        </div>
+        <small class="fn-muted">JPG, PNG o WebP · máx. 5 MB</small>
       </div>
+    </div>
+
+    <div class="co-perfil-meta-strip">
+      <div class="co-perfil-meta-item">
+        <span>Ciudad</span>
+        <strong id="coCiudadVista">—</strong>
+      </div>
+      <div class="co-perfil-meta-item">
+        <span>Correo corporativo</span>
+        <strong id="coCorreoVista">—</strong>
+      </div>
+      <div class="co-perfil-meta-item">
+        <span>Teléfono de contacto</span>
+        <strong id="coTelVista" style="font-variant-numeric:tabular-nums">—</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="co-perfil-cols">
+    <article class="co-card co-perfil-card">
+      <div class="co-card-head">
+        <div class="co-card-titulo">
+          <div class="co-card-ico"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
+          <div>
+            <h2>Datos de la constructora</h2>
+            <small>Actualiza la información pública y de contacto.</small>
+          </div>
+        </div>
+      </div>
+      <form id="formPerfil" class="fn-form co-perfil-form">
+        <label for="nombre">Nombre *
+          <input type="text" id="nombre" name="nombre" required />
+        </label>
+
+        <label for="descripcion">Descripción *
+          <textarea id="descripcion" name="descripcion" rows="3" required></textarea>
+        </label>
+
+        <div class="fn-fila">
+          <label for="contacto">Contacto
+            <input type="text" id="contacto" name="contacto" />
+          </label>
+          <label for="telefono">Teléfono
+            <input
+              type="tel"
+              id="telefono"
+              name="tel_constructora_sky"
+              autocomplete="off"
+              data-lpignore="true"
+            />
+          </label>
+        </div>
+
+        <div class="fn-fila">
+          <label for="correo">Correo
+            <input type="email" id="correo" name="correo" disabled readonly autocomplete="off" />
+          </label>
+          <label for="ciudad">Ciudad
+            <input type="text" id="ciudad" name="ciudad" disabled readonly />
+          </label>
+        </div>
+
+        <div class="inmo-section">
+          <label>Inmobiliarias asociadas</label>
+          <div id="lista-inmobiliarias" class="inmo-list"></div>
+        </div>
+
+        <div class="co-perfil-form-foot">
+          <button type="submit" class="co-hero-btn" id="btnGuardar">
+            <i class="bi bi-floppy" aria-hidden="true"></i> Guardar cambios
+          </button>
+        </div>
+      </form>
+    </article>
+
+    <div class="co-perfil-pw">
+      <CambiarPassword />
     </div>
   </div>
 </div>
 
 <script>
-    const BACKEND_PUBLIC = "/backend";
-function esc(v: unknown): string { return String(v ?? "").replace(/[&<>"']/g, (c) => (({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}) as Record<string, string>)[c]); }
+  const BACKEND_PUBLIC = "/backend";
+  function esc(v: unknown): string {
+    return String(v ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        (
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          }) as Record<string, string>
+        )[c],
+    );
+  }
 
-    const alerta = document.getElementById("alerta") as HTMLDivElement;
-    const logoImg = document.getElementById("logoImg") as HTMLImageElement;
-    const logoPlaceholder = document.getElementById("logoPlaceholder") as HTMLDivElement;
-    const inputLogo = document.getElementById("inputLogo") as HTMLInputElement;
-    const btnSubirLogo = document.getElementById("btnSubirLogo") as HTMLButtonElement;
-    const form = document.getElementById("formPerfil") as HTMLFormElement;
+  const alerta = document.getElementById("alerta") as HTMLDivElement;
+  const logoImg = document.getElementById("logoImg") as HTMLImageElement;
+  const logoPlaceholder = document.getElementById(
+    "logoPlaceholder",
+  ) as HTMLDivElement;
+  const inputLogo = document.getElementById("inputLogo") as HTMLInputElement;
+  const btnSubirLogo = document.getElementById(
+    "btnSubirLogo",
+  ) as HTMLButtonElement;
+  const form = document.getElementById("formPerfil") as HTMLFormElement;
 
-    function mostrarAlerta(msg: string, ok: boolean) {
-        alerta.textContent = msg;
-        alerta.classList.remove("d-none", "ok", "error");
-        alerta.classList.add(ok ? "ok" : "error");
+  function mostrarAlerta(msg: string, ok: boolean) {
+    alerta.textContent = msg;
+    alerta.classList.remove("d-none", "ok", "error");
+    alerta.classList.add(ok ? "ok" : "error");
+  }
+
+  function urlLogo(path: string | null | undefined): string | null {
+    if (!path) return null;
+    if (path.startsWith("http")) return path;
+    return `${BACKEND_PUBLIC}${path.startsWith("/") ? path : "/" + path}`;
+  }
+
+  function pintarLogo(path: string | null) {
+    const src = urlLogo(path);
+    if (src) {
+      logoImg.src = src;
+      logoImg.classList.remove("d-none");
+      logoPlaceholder.classList.add("d-none");
+    } else {
+      logoImg.classList.add("d-none");
+      logoPlaceholder.classList.remove("d-none");
     }
+  }
 
-    function urlLogo(path: string | null | undefined): string | null {
-        if (!path) return null;
-        if (path.startsWith("http")) return path;
-        return `${BACKEND_PUBLIC}${path.startsWith("/") ? path : "/" + path}`;
-    }
-
-    function pintarLogo(path: string | null) {
-        const src = urlLogo(path);
-        if (src) {
-        logoImg.src = src;
-        logoImg.classList.remove("d-none");
-        logoPlaceholder.classList.add("d-none");
-        } else {
-        logoImg.classList.add("d-none");
-        logoPlaceholder.classList.remove("d-none");
-        }
-    }
-
-    async function cargarPerfil() {
-        try {
-        const res = await fetch("/api/panel/constructora/perfil");
-        const json = await res.json();
-        if (!res.ok) {
-            mostrarAlerta(json.error || json.message || "No se pudo cargar el perfil", false);
-            return;
-        }
-        const d = json.data ?? json;
-        const tel = document.getElementById("telefono") as HTMLInputElement;
-            tel.value = "";
-            tel.value = String(d.telefono ?? "");
-        setTimeout(() => {
+  async function cargarPerfil() {
+    try {
+      const res = await fetch("/api/panel/constructora/perfil");
+      const json = await res.json();
+      if (!res.ok) {
+        mostrarAlerta(
+          json.error || json.message || "No se pudo cargar el perfil",
+          false,
+        );
+        return;
+      }
+      const d = json.data ?? json;
+      const tel = document.getElementById("telefono") as HTMLInputElement;
+      tel.value = "";
+      tel.value = String(d.telefono ?? "");
+      setTimeout(() => {
         tel.value = String(d.telefono ?? "");
-        }, 50);
-        setTimeout(() => {
+      }, 50);
+      setTimeout(() => {
         tel.value = String(d.telefono ?? "");
-        }, 400);
-        (document.getElementById("nombre") as HTMLInputElement).value = d.nombre ?? "";
-        (document.getElementById("descripcion") as HTMLTextAreaElement).value =
-            d.descripcion ?? "";
-        (document.getElementById("contacto") as HTMLInputElement).value = d.contacto ?? "";
-        (document.getElementById("correo") as HTMLInputElement).value = d.correo ?? "";
-        (document.getElementById("ciudad") as HTMLInputElement).value = d.ciudad ?? "";
-
-        const cont = document.getElementById("lista-inmobiliarias") as HTMLDivElement;
-        const lista = d.inmobiliarias ?? [];
-
-            if (!lista.length) {
-            cont.innerHTML =
-                '<div class="inmo-empty-box">Sin inmobiliarias vinculadas</div>';
-            } else {
-            cont.innerHTML = lista
-                .map((i: { nombre?: string; ciudad?: string; estado?: string }) => {
-                const nombre = i.nombre ?? "Inmobiliaria";
-                const ciudad = i.ciudad ?? "—";
-                const estado = i.estado ?? "";
-
-                return (
-                    '<article class="inmo-card">' +
-                    '<div class="inmo-card-icon"><i class="bi bi-buildings"></i></div>' +
-                    '<div class="inmo-card-body">' +
-                        '<p class="inmo-card-name">' + esc(nombre) + "</p>" +
-                        '<p class="inmo-card-city">' + esc(ciudad) + "</p>" +
-                    "</div>" +
-                    (estado
-                        ? '<span class="inmo-card-badge">' + esc(estado) + "</span>"
-                        : "") +
-                    "</article>"
-                );
-                })
-                .join("");
-            }
-
-        pintarLogo(d.logo ?? d.Logo ?? null);
-
-        } catch {
-        mostrarAlerta("Error de conexión al cargar el perfil", false);
+      }, 400);
+      (document.getElementById("nombre") as HTMLInputElement).value =
+        d.nombre ?? "";
+      (document.getElementById("descripcion") as HTMLTextAreaElement).value =
+        d.descripcion ?? "";
+      (document.getElementById("contacto") as HTMLInputElement).value =
+        d.contacto ?? "";
+      (document.getElementById("correo") as HTMLInputElement).value =
+        d.correo ?? "";
+      (document.getElementById("ciudad") as HTMLInputElement).value =
+        d.ciudad ?? "";
+        const nomVista = document.getElementById("coNombreVista");
+        const ciuVista = document.getElementById("coCiudadVista");
+        const corVista = document.getElementById("coCorreoVista");
+        const telVista = document.getElementById("coTelVista");
+        if (nomVista) nomVista.textContent = d.nombre || "Constructora";
+        if (ciuVista) ciuVista.textContent = d.ciudad || "Sin ciudad";
+        if (corVista) corVista.textContent = d.correo || "Sin correo";
+        if (telVista) telVista.textContent = d.telefono || "Sin teléfono";
+        if (!d.logo && !d.Logo) {
+          const p = String(d.nombre ?? "").trim().split(/\s+/).filter(Boolean);
+          logoPlaceholder.textContent = p.length > 1 ? (p[0][0] + p[1][0]).toUpperCase() : (p[0]?.slice(0, 2).toUpperCase() || "CO");
         }
+
+      const cont = document.getElementById(
+        "lista-inmobiliarias",
+      ) as HTMLDivElement;
+      const lista = d.inmobiliarias ?? [];
+
+      if (!lista.length) {
+        cont.innerHTML =
+          '<div class="inmo-empty-box">Sin inmobiliarias vinculadas</div>';
+      } else {
+        cont.innerHTML = lista
+          .map((i: { nombre?: string; ciudad?: string; estado?: string }) => {
+            const nombre = i.nombre ?? "Inmobiliaria";
+            const ciudad = i.ciudad ?? "—";
+            const estado = i.estado ?? "";
+
+            return (
+              '<article class="inmo-card">' +
+              '<div class="inmo-card-icon"><i class="bi bi-buildings"></i></div>' +
+              '<div class="inmo-card-body">' +
+              '<p class="inmo-card-name">' +
+              esc(nombre) +
+              "</p>" +
+              '<p class="inmo-card-city">' +
+              esc(ciudad) +
+              "</p>" +
+              "</div>" +
+              (estado
+                ? '<span class="inmo-card-badge">' + esc(estado) + "</span>"
+                : "") +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      pintarLogo(d.logo ?? d.Logo ?? null);
+    } catch {
+      mostrarAlerta("Error de conexión al cargar el perfil", false);
     }
+  }
 
-    inputLogo.addEventListener("change", () => {
-        btnSubirLogo.disabled = !inputLogo.files?.length;
-        const file = inputLogo.files?.[0];
-        if (file) {
-        const preview = URL.createObjectURL(file);
-        logoImg.src = preview;
-        logoImg.classList.remove("d-none");
-        logoPlaceholder.classList.add("d-none");
-        }
-    });
+  inputLogo.addEventListener("change", () => {
+    btnSubirLogo.disabled = !inputLogo.files?.length;
+    const file = inputLogo.files?.[0];
+    if (file) {
+      const preview = URL.createObjectURL(file);
+      logoImg.src = preview;
+      logoImg.classList.remove("d-none");
+      logoPlaceholder.classList.add("d-none");
+    }
+  });
 
-    btnSubirLogo.addEventListener("click", async () => {
-        const file = inputLogo.files?.[0];
-        if (!file) return;
+  btnSubirLogo.addEventListener("click", async () => {
+    const file = inputLogo.files?.[0];
+    if (!file) return;
 
-        const fd = new FormData();
-        fd.append("logo", file); // nombre del campo que espera Deno
+    const fd = new FormData();
+    fd.append("logo", file); // nombre del campo que espera Deno
 
-        btnSubirLogo.disabled = true;
-        try {
-        const res = await fetch("/api/panel/constructora/logo", {
-            method: "POST",
-            body: fd,
-        });
-        const json = await res.json();
-        if (!res.ok) {
-            mostrarAlerta(json.error || json.message || "Error al subir el logo", false);
-            return;
-        }
-        mostrarAlerta("Logo actualizado. Recarga para verlo en el menú.", true);
-        if (json.url) pintarLogo(json.url);
-        inputLogo.value = "";
-        } catch {
-        mostrarAlerta("Error de conexión al subir el logo", false);
-        } finally {
-        btnSubirLogo.disabled = !inputLogo.files?.length;
-        }
-    });
+    btnSubirLogo.disabled = true;
+    try {
+      const res = await fetch("/api/panel/constructora/logo", {
+        method: "POST",
+        body: fd,
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        mostrarAlerta(
+          json.error || json.message || "Error al subir el logo",
+          false,
+        );
+        return;
+      }
+      mostrarAlerta("Logo actualizado. Recarga para verlo en el menú.", true);
+      if (json.url) pintarLogo(json.url);
+      inputLogo.value = "";
+    } catch {
+      mostrarAlerta("Error de conexión al subir el logo", false);
+    } finally {
+      btnSubirLogo.disabled = !inputLogo.files?.length;
+    }
+  });
 
-    form.addEventListener("submit", async (e) => {
-            e.preventDefault();
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-            const body = {
-                nombre: (document.getElementById("nombre") as HTMLInputElement).value.trim(),
-                descripcion: (document.getElementById("descripcion") as HTMLTextAreaElement).value.trim(),
-                contacto: (document.getElementById("contacto") as HTMLInputElement).value.trim(),
-                telefono: (document.getElementById("telefono") as HTMLInputElement).value.trim(),
-            };
+    const body = {
+      nombre: (
+        document.getElementById("nombre") as HTMLInputElement
+      ).value.trim(),
+      descripcion: (
+        document.getElementById("descripcion") as HTMLTextAreaElement
+      ).value.trim(),
+      contacto: (
+        document.getElementById("contacto") as HTMLInputElement
+      ).value.trim(),
+      telefono: (
+        document.getElementById("telefono") as HTMLInputElement
+      ).value.trim(),
+    };
 
-            try {
-                const res = await fetch("/api/panel/constructora/perfil", {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                credentials: "same-origin",
-                body: JSON.stringify(body),
-                });
-                const json = await res.json();
-                if (!res.ok) {
-                mostrarAlerta(json.message || json.error || "Error al guardar", false);
-                return;
-                }
-                mostrarAlerta(json.message || "Datos guardados correctamente", true);
-            } catch {
-                mostrarAlerta("Error de conexión al guardar", false);
-            }
-            });
+    try {
+      const res = await fetch("/api/panel/constructora/perfil", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(body),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        mostrarAlerta(json.message || json.error || "Error al guardar", false);
+        return;
+      }
+      mostrarAlerta(json.message || "Datos guardados correctamente", true);
+      const nomVista = document.getElementById("coNombreVista");
+      const telVista = document.getElementById("coTelVista");
+      if (nomVista) nomVista.textContent = body.nombre || "Constructora";
+      if (telVista) telVista.textContent = body.telefono || "Sin teléfono";
+    } catch {
+      mostrarAlerta("Error de conexión al guardar", false);
+    }
+  });
 
-    cargarPerfil();
+  cargarPerfil();
 </script>

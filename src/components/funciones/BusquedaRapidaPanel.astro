@@ -1,23 +1,47 @@
 ---
 /** Paleta de búsqueda rápida por teclado (Ctrl+K) para paneles con muchas secciones (Administrador y SuperAdmin). */
 ---
-<button type="button" class="cmd-fab" id="cmdFab" hidden aria-label="Búsqueda rápida (Ctrl+K)" title="Búsqueda rápida (Ctrl+K)">
+
+<button
+  type="button"
+  class="cmd-fab"
+  id="cmdFab"
+  hidden
+  aria-label="Búsqueda rápida (Ctrl+K)"
+  title="Búsqueda rápida (Ctrl+K)"
+>
   <i class="bi bi-search" aria-hidden="true"></i>
   <span>Ir a…</span>
   <kbd>Ctrl K</kbd>
 </button>
 
-<dialog class="cmd-modal" id="cmdModal" aria-label="Búsqueda rápida de secciones">
+<dialog
+  class="cmd-modal"
+  id="cmdModal"
+  aria-label="Búsqueda rápida de secciones"
+>
   <div class="cmd-head">
     <i class="bi bi-search" aria-hidden="true"></i>
-    <input type="search" id="cmdInput" placeholder="Buscar sección o acción rápida…" autocomplete="off" />
+    <input
+      type="search"
+      id="cmdInput"
+      placeholder="Buscar sección o acción rápida…"
+      autocomplete="off"
+    />
     <kbd>ESC</kbd>
   </div>
   <div class="cmd-list" id="cmdList" role="listbox"></div>
   <div class="cmd-foot">
-    <span><kbd>↑</kbd><kbd>↓</kbd> Navegar</span>
-    <span><kbd>Enter</kbd> Abrir</span>
-    <span><kbd>Esc</kbd> Cerrar</span>
+    <span>
+      <kbd>↑</kbd>
+      <kbd>↓</kbd> Navegar
+    </span>
+    <span>
+      <kbd>Enter</kbd> Abrir
+    </span>
+    <span>
+      <kbd>Esc</kbd> Cerrar
+    </span>
   </div>
 </dialog>
 
@@ -40,10 +64,17 @@
     font-weight: 600;
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
     cursor: pointer;
-    transition: transform 0.16s, filter 0.16s;
+    transition:
+      transform 0.16s,
+      filter 0.16s;
   }
-  .cmd-fab[hidden] { display: none !important; }
-  .cmd-fab:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  .cmd-fab[hidden] {
+    display: none !important;
+  }
+  .cmd-fab:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
   .cmd-fab kbd {
     background: rgba(255, 255, 255, 0.16);
     color: #fff;
@@ -60,15 +91,19 @@
     transform: translateX(-50%);
     margin: 0;
     width: min(540px, calc(100vw - 24px));
-    border: 1px solid var(--pl-linea, #e5e7eb);
-    border-radius: 16px;
+    border: 1px solid var(--pl-linea-strong, var(--pl-linea, #cbd5e1));
+    border-radius: 14px;
     padding: 0;
-    background: #fff;
+    background: var(--pl-surface, #fff);
     color: var(--pl-ink, #202d3b);
-    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.3);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.24);
     overflow: hidden;
+    overscroll-behavior: contain;
   }
-  .cmd-modal::backdrop { background: rgba(15, 23, 42, 0.32); }
+  .cmd-modal::backdrop { background: rgba(15, 23, 42, 0.36); backdrop-filter: blur(2px); }
+  @media (prefers-reduced-motion: reduce) {
+    .cmd-fab { transition: none; }
+  }
   .cmd-head {
     display: flex;
     align-items: center;
@@ -76,7 +111,10 @@
     padding: 14px 16px;
     border-bottom: 1px solid var(--pl-linea, #e5e7eb);
   }
-  .cmd-head i { color: var(--pl-acc-osc, var(--fn-acc, #202d3b)); font-size: 1.05rem; }
+  .cmd-head i {
+    color: var(--pl-acc-osc, var(--fn-acc, #202d3b));
+    font-size: 1.05rem;
+  }
   .cmd-head input {
     flex: 1;
     border: 0;
@@ -86,7 +124,8 @@
     color: var(--pl-ink, #202d3b);
     background: transparent;
   }
-  .cmd-head kbd, .cmd-foot kbd {
+  .cmd-head kbd,
+  .cmd-foot kbd {
     background: #f1f5f9;
     border: 1px solid #e2e8f0;
     border-radius: 5px;
@@ -117,7 +156,8 @@
     cursor: pointer;
     font: inherit;
   }
-  .cmd-item:hover, .cmd-item.is-selected {
+  .cmd-item:hover,
+  .cmd-item.is-selected {
     background: var(--pl-acc-suave, #edf4fa);
     color: var(--pl-ink, #202d3b);
   }
@@ -135,10 +175,25 @@
     background: var(--pl-ink, #202d3b);
     color: var(--pl-acc, #fff);
   }
-  .cmd-item-txt { flex: 1; min-width: 0; display: grid; gap: 1px; }
-  .cmd-item-txt strong { font-size: 0.9rem; }
-  .cmd-item-txt small { font-size: 0.76rem; color: var(--pl-muted, #6b7280); }
-  .cmd-empty { padding: 24px 12px; text-align: center; color: var(--pl-muted, #6b7280); font-size: 0.88rem; }
+  .cmd-item-txt {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 1px;
+  }
+  .cmd-item-txt strong {
+    font-size: 0.9rem;
+  }
+  .cmd-item-txt small {
+    font-size: 0.76rem;
+    color: var(--pl-muted, #6b7280);
+  }
+  .cmd-empty {
+    padding: 24px 12px;
+    text-align: center;
+    color: var(--pl-muted, #6b7280);
+    font-size: 0.88rem;
+  }
   .cmd-foot {
     display: flex;
     gap: 14px;
@@ -161,29 +216,137 @@
   const input = document.getElementById("cmdInput") as HTMLInputElement | null;
   const list = document.getElementById("cmdList") as HTMLElement | null;
 
-  type CmdItem = { titulo: string; desc: string; href: string; icon: string; palabras: string };
+  type CmdItem = {
+    titulo: string;
+    desc: string;
+    href: string;
+    icon: string;
+    palabras: string;
+  };
 
   const RUTAS_POR_ROL: Record<string, CmdItem[]> = {
     Administrador: [
-      { titulo: "Dashboard", desc: "Resumen general, alertas y métricas", href: "/admin", icon: "bi-grid-1x2-fill", palabras: "inicio resumen alertas" },
-      { titulo: "Propiedades", desc: "Catálogo, fotos y asignación de agentes", href: "/admin/propiedades", icon: "bi-houses", palabras: "inmuebles casas apartamentos" },
-      { titulo: "Proyectos", desc: "Obras y avances de constructoras", href: "/admin/proyectos", icon: "bi-building-fill-up", palabras: "obras desarrollos" },
-      { titulo: "Constructoras", desc: "Empresas vinculadas a la inmobiliaria", href: "/admin/constructoras", icon: "bi-hammer", palabras: "empresas socias" },
-      { titulo: "Servicios", desc: "Catálogo de servicios de mantenimiento", href: "/admin/servicios", icon: "bi-tools", palabras: "catalogo precios" },
-      { titulo: "Solicitudes", desc: "Solicitudes recibidas y exportación CSV", href: "/admin/solicitudes", icon: "bi-envelope-fill", palabras: "peticiones clientes csv" },
-      { titulo: "Mantenimiento", desc: "Reenviar solicitudes a constructoras", href: "/admin/mantenimiento", icon: "bi-wrench-adjustable", palabras: "reparaciones" },
-      { titulo: "Agentes", desc: "Equipo comercial, citas vencidas y desempeño", href: "/admin/agentes", icon: "bi-person-badge-fill", palabras: "vendedores equipo" },
-      { titulo: "Agenda", desc: "Calendario semanal y gestión de citas", href: "/admin/agenda", icon: "bi-calendar-check-fill", palabras: "citas visitas calendario" },
-      { titulo: "Notificaciones", desc: "Bandeja de avisos del sistema", href: "/notificaciones", icon: "bi-bell-fill", palabras: "alertas avisos" },
-      { titulo: "Mi perfil", desc: "Datos de cuenta y contraseña", href: "/admin/perfil", icon: "bi-person-fill", palabras: "cuenta clave password" },
+      {
+        titulo: "Dashboard",
+        desc: "Resumen general, alertas y métricas",
+        href: "/admin",
+        icon: "bi-grid-1x2-fill",
+        palabras: "inicio resumen alertas",
+      },
+      {
+        titulo: "Propiedades",
+        desc: "Catálogo, fotos y asignación de agentes",
+        href: "/admin/propiedades",
+        icon: "bi-houses",
+        palabras: "inmuebles casas apartamentos",
+      },
+      {
+        titulo: "Proyectos",
+        desc: "Obras y avances de constructoras",
+        href: "/admin/proyectos",
+        icon: "bi-building-fill-up",
+        palabras: "obras desarrollos",
+      },
+      {
+        titulo: "Constructoras",
+        desc: "Empresas vinculadas a la inmobiliaria",
+        href: "/admin/constructoras",
+        icon: "bi-hammer",
+        palabras: "empresas socias",
+      },
+      {
+        titulo: "Servicios",
+        desc: "Catálogo de servicios de mantenimiento",
+        href: "/admin/servicios",
+        icon: "bi-tools",
+        palabras: "catalogo precios",
+      },
+      {
+        titulo: "Solicitudes",
+        desc: "Solicitudes recibidas y exportación CSV",
+        href: "/admin/solicitudes",
+        icon: "bi-envelope-fill",
+        palabras: "peticiones clientes csv",
+      },
+      {
+        titulo: "Mantenimiento",
+        desc: "Reenviar solicitudes a constructoras",
+        href: "/admin/mantenimiento",
+        icon: "bi-wrench-adjustable",
+        palabras: "reparaciones",
+      },
+      {
+        titulo: "Agentes",
+        desc: "Equipo comercial, citas vencidas y desempeño",
+        href: "/admin/agentes",
+        icon: "bi-person-badge-fill",
+        palabras: "vendedores equipo",
+      },
+      {
+        titulo: "Agenda",
+        desc: "Calendario semanal y gestión de citas",
+        href: "/admin/agenda",
+        icon: "bi-calendar-check-fill",
+        palabras: "citas visitas calendario",
+      },
+      {
+        titulo: "Notificaciones",
+        desc: "Bandeja de avisos del sistema",
+        href: "/notificaciones",
+        icon: "bi-bell-fill",
+        palabras: "alertas avisos",
+      },
+      {
+        titulo: "Mi perfil",
+        desc: "Datos de cuenta y contraseña",
+        href: "/admin/perfil",
+        icon: "bi-person-fill",
+        palabras: "cuenta clave password",
+      },
     ],
     SuperAdmin: [
-      { titulo: "Dashboard SuperAdmin", desc: "Resumen global, aprobaciones y actividad", href: "/superadmin", icon: "bi-grid-1x2-fill", palabras: "inicio global aprobaciones actividad" },
-      { titulo: "Usuarios", desc: "Cuentas, roles, estados y CSV", href: "/superadmin/usuarios", icon: "bi-people-fill", palabras: "cuentas roles personas csv" },
-      { titulo: "Inmobiliarias", desc: "Gestión de inmobiliarias y asignaciones", href: "/superadmin/inmobiliarias", icon: "bi-shop", palabras: "empresas agencias csv" },
-      { titulo: "Constructoras", desc: "Constructoras registradas y accesos", href: "/superadmin/constructoras", icon: "bi-hammer", palabras: "empresas obras csv" },
-      { titulo: "Notificaciones", desc: "Bandeja de avisos globales", href: "/notificaciones", icon: "bi-bell-fill", palabras: "alertas avisos" },
-      { titulo: "Mi perfil", desc: "Datos de cuenta y contraseña", href: "/superadmin/perfil", icon: "bi-person-fill", palabras: "cuenta clave password" },
+      {
+        titulo: "Dashboard SuperAdmin",
+        desc: "Resumen global, aprobaciones y actividad",
+        href: "/superadmin",
+        icon: "bi-grid-1x2-fill",
+        palabras: "inicio global aprobaciones actividad",
+      },
+      {
+        titulo: "Usuarios",
+        desc: "Cuentas, roles, estados y CSV",
+        href: "/superadmin/usuarios",
+        icon: "bi-people-fill",
+        palabras: "cuentas roles personas csv",
+      },
+      {
+        titulo: "Inmobiliarias",
+        desc: "Gestión de inmobiliarias y asignaciones",
+        href: "/superadmin/inmobiliarias",
+        icon: "bi-shop",
+        palabras: "empresas agencias csv",
+      },
+      {
+        titulo: "Constructoras",
+        desc: "Constructoras registradas y accesos",
+        href: "/superadmin/constructoras",
+        icon: "bi-hammer",
+        palabras: "empresas obras csv",
+      },
+      {
+        titulo: "Notificaciones",
+        desc: "Bandeja de avisos globales",
+        href: "/notificaciones",
+        icon: "bi-bell-fill",
+        palabras: "alertas avisos",
+      },
+      {
+        titulo: "Mi perfil",
+        desc: "Datos de cuenta y contraseña",
+        href: "/superadmin/perfil",
+        icon: "bi-person-fill",
+        palabras: "cuenta clave password",
+      },
     ],
   };
 
@@ -196,7 +359,9 @@
     function render() {
       const q = input!.value.trim().toLowerCase();
       visibles = q
-        ? items.filter((it) => `${it.titulo} ${it.desc} ${it.palabras}`.toLowerCase().includes(q))
+        ? items.filter((it) =>
+            `${it.titulo} ${it.desc} ${it.palabras}`.toLowerCase().includes(q),
+          )
         : items;
       if (indice >= visibles.length) indice = Math.max(0, visibles.length - 1);
 
@@ -205,7 +370,9 @@
         return;
       }
 
-      list!.innerHTML = visibles.map((it, i) => `
+      list!.innerHTML = visibles
+        .map(
+          (it, i) => `
         <a href="${esc(it.href)}" class="cmd-item ${i === indice ? "is-selected" : ""}" data-cmd-idx="${i}" role="option" aria-selected="${i === indice ? "true" : "false"}">
           <span class="cmd-item-ico"><i class="bi ${it.icon}" aria-hidden="true"></i></span>
           <span class="cmd-item-txt">
@@ -214,7 +381,9 @@
           </span>
           <i class="bi bi-arrow-return-left" aria-hidden="true" style="opacity:.45;font-size:.82rem"></i>
         </a>
-      `).join("");
+      `,
+        )
+        .join("");
     }
 
     function abrir() {
@@ -227,17 +396,39 @@
 
     fab.addEventListener("click", abrir);
     modal.addEventListener("click", (ev) => { if (ev.target === modal) modal.close(); });
+    list.addEventListener("click", (ev) => {
+      const link = (ev.target as HTMLElement).closest<HTMLAnchorElement>("a.cmd-item");
+      if (!link) return;
+      const href = link.getAttribute("href") ?? "";
+      if ((href === "/notificaciones" || href === "/notificaciones/") && rol !== "Usuario") {
+        ev.preventDefault();
+        modal!.close();
+        document.dispatchEvent(new CustomEvent("panel:abrir-notificaciones"));
+      }
+    });
     input.addEventListener("input", () => { indice = 0; render(); });
     input.addEventListener("keydown", (ev) => {
       if (ev.key === "ArrowDown") {
         ev.preventDefault();
-        if (visibles.length) { indice = (indice + 1) % visibles.length; render(); }
+        if (visibles.length) {
+          indice = (indice + 1) % visibles.length;
+          render();
+        }
       } else if (ev.key === "ArrowUp") {
         ev.preventDefault();
-        if (visibles.length) { indice = (indice - 1 + visibles.length) % visibles.length; render(); }
+        if (visibles.length) {
+          indice = (indice - 1 + visibles.length) % visibles.length;
+          render();
+        }
       } else if (ev.key === "Enter" && visibles[indice]) {
         ev.preventDefault();
-        location.href = visibles[indice].href;
+        const destino = visibles[indice].href;
+        if ((destino === "/notificaciones" || destino === "/notificaciones/") && rol !== "Usuario") {
+          modal!.close();
+          document.dispatchEvent(new CustomEvent("panel:abrir-notificaciones"));
+          return;
+        }
+        location.href = destino;
       }
     });
 

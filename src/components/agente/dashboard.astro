@@ -109,7 +109,7 @@ const iconoEstadoProy = (id: number) => {
         <div class="alert alert-danger mb-0" role="alert">{resumen.message}</div>
       )}
 
-      <section class="pl-kpis" aria-label="Totales">
+      <section class="pl-kpis pl-kpis--5" aria-label="Totales">
         <div class="pl-kpi pl-kpi--destacado">
           <div class="pl-kpi-top"><span class="pl-kpi-lbl">Propiedades</span><span class="pl-kpi-ico"><i class="bi bi-houses" aria-hidden="true"></i></span></div>
           <b class="pl-kpi-val">{resumen.totales.propiedades}</b>
@@ -134,123 +134,121 @@ const iconoEstadoProy = (id: number) => {
 
       <ResumenPanel />
 
-      <div class="pl-split">
-        <div class="pl-stack">
-          <article class="pl-card">
-            <div class="pl-card-head">
-              <div class="pl-card-titulo">
-                <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-alarm-fill" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Citas de hoy</h2>
-                  <small id="agHoySub">Consultando agenda del día…</small>
-                </div>
+      <div class="pl-dash-pair">
+        <article class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-alarm-fill" aria-hidden="true"></i></div>
+              <div>
+                <h2>Citas de hoy</h2>
+                <small id="agHoySub">Consultando agenda del día…</small>
               </div>
-              <a class="fn-btn fn-btn--sec fn-btn--mini" href="/agente/agenda"><i class="bi bi-calendar-check" aria-hidden="true"></i> Ver agenda</a>
             </div>
-            <ul class="pl-notif-lista" id="agHoyLista" aria-live="polite">
-              <li class="fn-muted">Cargando citas de hoy…</li>
-            </ul>
-          </article>
-
-          <div class="pl-estados-grid">
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico"><i class="bi bi-houses" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Propiedades por estado</h2>
-                    <small>Estado actual del catálogo.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.propiedadesPorEstado.length === 0 ? (
-                  <p class="fn-muted" style="margin:0">Sin propiedades</p>
-                ) : (
-                  resumen.propiedadesPorEstado.map((p) => (
-                    <div class="pl-breakdown-row">
-                      <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProp(p.estado)}`} aria-hidden="true"></i></span>
-                      <span class="pl-breakdown-label">{p.estado}</span>
-                      <span class="pl-breakdown-value">{p.total}</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </section>
-
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-building-fill-up" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Proyectos por estado</h2>
-                    <small>Seguimiento de obras.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.proyectosPorEstado.length === 0 ? (
-                  <p class="fn-muted" style="margin:0">Sin proyectos</p>
-                ) : (
-                  resumen.proyectosPorEstado.map((p) => (
-                    <div class="pl-breakdown-row">
-                      <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProy(p.estadoProyectoID)}`} aria-hidden="true"></i></span>
-                      <span class="pl-breakdown-label">{nombreEstadoProy(p.estadoProyectoID)}</span>
-                      <span class="pl-breakdown-value">{p.total}</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </section>
+            <a class="fn-btn fn-btn--sec fn-btn--mini" href="/agente/agenda"><i class="bi bi-calendar-check" aria-hidden="true"></i> Ver agenda</a>
           </div>
-
-          <article class="pl-card">
-            <div class="pl-card-head">
-              <div class="pl-card-titulo">
-                <div class="pl-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Acciones rápidas</h2>
-                  <small>Accesos directos a tu gestión diaria.</small>
-                </div>
-              </div>
-            </div>
-            <div class="pl-acciones-grid">
-              <a class="pl-accion pl-accion--destacada" href="/agente/agenda">
-                <span class="pl-accion-ico"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Agenda</strong><small>Citas y visitas</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/agente/propiedades">
-                <span class="pl-accion-ico"><i class="bi bi-houses" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Propiedades</strong><small>Inmuebles asignados</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/agente/proyectos">
-                <span class="pl-accion-ico"><i class="bi bi-buildings-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Proyectos</strong><small>Obras disponibles</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/agente/seguimiento">
-                <span class="pl-accion-ico"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Seguimiento</strong><small>Interesados y métricas</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/notificaciones">
-                <span class="pl-accion-ico"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Notificaciones</strong><small>Historial completo</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/agente/perfil">
-                <span class="pl-accion-ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Mi perfil</strong><small>Datos y contraseña</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-            </div>
-          </article>
-        </div>
+          <ul class="pl-notif-lista" id="agHoyLista" aria-live="polite">
+            <li class="fn-muted">Cargando citas de hoy…</li>
+          </ul>
+        </article>
 
         <UltimasNotifsCard />
       </div>
+
+      <div class="pl-dash-pair">
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico"><i class="bi bi-houses" aria-hidden="true"></i></div>
+              <div>
+                <h2>Propiedades por estado</h2>
+                <small>Estado actual del catálogo.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.propiedadesPorEstado.length === 0 ? (
+              <p class="fn-muted" style="margin:0">Sin propiedades</p>
+            ) : (
+              resumen.propiedadesPorEstado.map((p) => (
+                <div class="pl-breakdown-row">
+                  <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProp(p.estado)}`} aria-hidden="true"></i></span>
+                  <span class="pl-breakdown-label">{p.estado}</span>
+                  <span class="pl-breakdown-value">{p.total}</span>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-building-fill-up" aria-hidden="true"></i></div>
+              <div>
+                <h2>Proyectos por estado</h2>
+                <small>Seguimiento de obras.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.proyectosPorEstado.length === 0 ? (
+              <p class="fn-muted" style="margin:0">Sin proyectos</p>
+            ) : (
+              resumen.proyectosPorEstado.map((p) => (
+                <div class="pl-breakdown-row">
+                  <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProy(p.estadoProyectoID)}`} aria-hidden="true"></i></span>
+                  <span class="pl-breakdown-label">{nombreEstadoProy(p.estadoProyectoID)}</span>
+                  <span class="pl-breakdown-value">{p.total}</span>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+
+      <article class="pl-card">
+        <div class="pl-card-head">
+          <div class="pl-card-titulo">
+            <div class="pl-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+            <div>
+              <h2>Acciones rápidas</h2>
+              <small>Accesos directos a tu gestión diaria.</small>
+            </div>
+          </div>
+        </div>
+        <div class="pl-acciones-grid pl-acciones-grid--3">
+          <a class="pl-accion pl-accion--destacada" href="/agente/agenda">
+            <span class="pl-accion-ico"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Agenda</strong><small>Citas y visitas</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/agente/propiedades">
+            <span class="pl-accion-ico"><i class="bi bi-houses" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Propiedades</strong><small>Inmuebles asignados</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/agente/proyectos">
+            <span class="pl-accion-ico"><i class="bi bi-buildings-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Proyectos</strong><small>Obras disponibles</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/agente/seguimiento">
+            <span class="pl-accion-ico"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Seguimiento</strong><small>Interesados y métricas</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/notificaciones">
+            <span class="pl-accion-ico"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Notificaciones</strong><small>Bandeja de avisos</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/agente/perfil">
+            <span class="pl-accion-ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Mi perfil</strong><small>Datos y contraseña</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
     </>
   )}
 </div>

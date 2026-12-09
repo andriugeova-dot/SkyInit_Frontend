@@ -1,6 +1,7 @@
 ---
 /** Botón de campana y modal de notificaciones reutilizable para todos los paneles (sin desenfoque de fondo). */
 ---
+
 <button
   type="button"
   class="pl-notif-btn"
@@ -10,25 +11,50 @@
   title="Notificaciones"
 >
   <i class="bi bi-bell" aria-hidden="true"></i>
-  <span class="pl-notif-badge" id="plNotifBadge" hidden>0</span>
+  <span class="pl-notif-badge" id="plNotifBadge" hidden>
+    0
+  </span>
 </button>
 
-<dialog class="pl-notif-modal" id="plNotifModal" aria-labelledby="plNotifModalTitulo">
+<dialog
+  class="pl-notif-modal"
+  id="plNotifModal"
+  aria-labelledby="plNotifModalTitulo"
+>
   <div class="pl-notif-head">
     <h2 id="plNotifModalTitulo">Notificaciones</h2>
     <div class="pl-notif-head-acc">
-      <button type="button" class="pl-notif-markall" id="plNotifMarkAll">Marcar todas como leídas</button>
-      <button type="button" class="pl-notif-close" id="plNotifClose" aria-label="Cerrar notificaciones">
+      <button type="button" class="pl-notif-markall" id="plNotifMarkAll">
+        Marcar todas como leídas
+      </button>
+      <button
+        type="button"
+        class="pl-notif-close"
+        id="plNotifClose"
+        aria-label="Cerrar notificaciones"
+      >
         <i class="bi bi-x-lg" aria-hidden="true"></i>
       </button>
     </div>
   </div>
 
   <div class="pl-notif-tabs" role="tablist" aria-label="Filtrar notificaciones">
-    <button type="button" class="pl-notif-tab is-active" role="tab" aria-selected="true" data-tab="todas">
+    <button
+      type="button"
+      class="pl-notif-tab is-active"
+      role="tab"
+      aria-selected="true"
+      data-tab="todas"
+    >
       Todas
     </button>
-    <button type="button" class="pl-notif-tab" role="tab" aria-selected="false" data-tab="noleidas">
+    <button
+      type="button"
+      class="pl-notif-tab"
+      role="tab"
+      aria-selected="false"
+      data-tab="noleidas"
+    >
       Sin leer <span id="plNotifTabCount">(0)</span>
     </button>
   </div>
@@ -37,8 +63,11 @@
     <div class="pl-notif-empty">Cargando notificaciones…</div>
   </div>
 
-  <div class="pl-notif-foot">
-    <a href="/notificaciones">Ver todas las notificaciones</a>
+  <div class="pl-notif-foot" id="plNotifFoot">
+    <a class="pl-notif-foot-link" href="/notificaciones">Ver todas las notificaciones</a>
+    <button type="button" class="pl-notif-permiso" id="plNotifPermiso" hidden>
+      <i class="bi bi-bell" aria-hidden="true"></i> Activar avisos del navegador
+    </button>
   </div>
 </dialog>
 
@@ -55,7 +84,10 @@
     place-items: center;
     font-size: 1.1rem;
     cursor: pointer;
-    transition: background 0.18s, border-color 0.18s, transform 0.18s;
+    transition:
+      background 0.18s,
+      border-color 0.18s,
+      transform 0.18s;
     flex-shrink: 0;
   }
   .pl-notif-btn:hover {
@@ -95,7 +127,9 @@
     padding: 0;
     background: #fff;
     color: var(--pl-ink, var(--co-ink, var(--fn-ink)));
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.08);
+    box-shadow:
+      0 24px 60px rgba(15, 23, 42, 0.22),
+      0 4px 16px rgba(15, 23, 42, 0.08);
     overflow: hidden;
     display: none;
     flex-direction: column;
@@ -108,8 +142,14 @@
     background: transparent;
   }
   @keyframes plNotifIn {
-    from { opacity: 0; transform: translateY(-8px) scale(0.98); }
-    to { opacity: 1; transform: none; }
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .pl-notif-head {
@@ -297,7 +337,9 @@
     cursor: pointer;
     font-size: 0.78rem;
     padding: 0;
-    transition: background 0.14s, border-color 0.14s;
+    transition:
+      background 0.14s,
+      border-color 0.14s;
   }
   .pl-notif-read-one:hover {
     background: var(--pl-acc-suave, var(--co-acento-suave, #f8fafc));
@@ -330,12 +372,230 @@
     text-decoration: underline;
   }
 
+  .pl-notif-permiso[hidden] {
+    display: none;
+  }
+
   @media (max-width: 600px) {
-    .pl-notif-modal {
+    body:has(.sidebar.usuario) .pl-notif-modal {
       inset: 0;
       margin: auto;
       width: calc(100vw - 24px);
       max-height: calc(100dvh - 32px);
+    }
+  }
+
+  /* Slide-over lateral igual al de Trabajador para Administrador, Constructora, Agente y SuperAdmin (Usuario queda intacto) */
+  body:not(:has(.sidebar.usuario)) .pl-notif-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid var(--pl-linea-strong, var(--co-linea-strong, #c5d2dd));
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    color: var(--pl-ink, var(--co-ink, #202d3b));
+    font-size: 1.05rem;
+    touch-action: manipulation;
+    transition:
+      background 0.16s ease,
+      border-color 0.16s ease,
+      transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-btn:hover {
+    background: var(--pl-surface-subtle, var(--co-surface-subtle, #f1f5f9));
+    border-color: var(--pl-ink-2, var(--co-ink-2, #2e4054));
+    transform: none;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-btn:active {
+    transform: scale(0.96);
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-btn:focus-visible {
+    outline: 2px solid var(--pl-acc-osc, var(--co-ink-2, #2b5c8a));
+    outline-offset: 2px;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-badge {
+    top: -6px;
+    right: -6px;
+    min-width: 19px;
+    height: 19px;
+    background: #b91c1c;
+    color: #fff;
+    border: 2px solid var(--pl-bg, var(--co-crema, #f8f6f0));
+    font-weight: 700;
+    line-height: 15px;
+  }
+
+  body:not(:has(.sidebar.usuario)) .pl-notif-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: 0;
+    margin: 0;
+    width: min(440px, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-left: 1px solid var(--pl-linea-strong, var(--co-linea-strong, #cbd5e1));
+    border-radius: 0;
+    padding: 0;
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    color: var(--pl-ink, var(--co-ink, #202d3b));
+    box-shadow: -12px 0 36px rgba(14, 23, 38, 0.14);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-modal[open] {
+    display: flex;
+    animation: plNotifSheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-modal::backdrop {
+    background: rgba(14, 23, 38, 0.44);
+    backdrop-filter: blur(2px);
+  }
+  @keyframes plNotifSheetIn {
+    from {
+      opacity: 0.4;
+      transform: translateX(32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  body:not(:has(.sidebar.usuario)) .pl-notif-head {
+    padding: 20px 20px 14px;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-head h2 {
+    font-size: 1.12rem;
+    letter-spacing: -0.02em;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-head-acc {
+    gap: 8px;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-markall {
+    padding: 5px 8px;
+    touch-action: manipulation;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-close {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--pl-linea, var(--co-linea, #e2e8f0));
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    font-size: 0.88rem;
+    touch-action: manipulation;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-close:hover {
+    background: var(--pl-surface-subtle, var(--co-surface-subtle, #f1f5f9));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-close:focus-visible,
+  body:not(:has(.sidebar.usuario)) .pl-notif-markall:focus-visible,
+  body:not(:has(.sidebar.usuario)) .pl-notif-tab:focus-visible,
+  body:not(:has(.sidebar.usuario)) .pl-notif-read-one:focus-visible {
+    outline: 2px solid var(--pl-acc-osc, var(--co-ink-2, #2b5c8a));
+    outline-offset: 2px;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-tab {
+    font-size: 0.86rem;
+    touch-action: manipulation;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-tab.is-active::after {
+    background: var(--pl-acc-osc, var(--co-ink-2, #2b5c8a));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-list {
+    overscroll-behavior: contain;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-row {
+    border-bottom: 1px solid var(--pl-linea, var(--co-linea, #e2e8f0));
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    padding: 14px 20px;
+    touch-action: manipulation;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-row:hover {
+    background: var(--pl-bg, var(--co-crema, #f8fafc));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-row--unread {
+    background: var(--pl-acc-suave, var(--co-acento-suave, #f8fafc));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--pl-surface-subtle, var(--co-surface-subtle, #f1f5f9));
+    color: var(--pl-acc-osc, var(--co-ink-2, #2b5c8a));
+    font-size: 0.96rem;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-row--unread .pl-notif-ico {
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    border: 1px solid var(--pl-linea-strong, var(--co-linea-strong, #cbd5e1));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-body strong {
+    font-weight: 600;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-body p {
+    line-height: 1.4;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-read-one {
+    width: 26px;
+    height: 26px;
+    border-color: var(--pl-linea-strong, var(--co-linea-strong, #cbd5e1));
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    font-size: 0.8rem;
+    touch-action: manipulation;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-time {
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-empty {
+    padding: 40px 20px;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-foot {
+    padding: 14px 20px;
+    background: var(--pl-bg, var(--co-crema, #f8fafc));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-foot[hidden] {
+    display: none;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-foot-link {
+    display: none;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-permiso {
+    border: 1px solid var(--pl-linea-strong, var(--co-linea-strong, #cbd5e1));
+    background: var(--pl-surface, var(--co-surface, #ffffff));
+    color: var(--pl-ink, var(--co-ink, #202d3b));
+    border-radius: 8px;
+    height: 36px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-permiso:hover {
+    background: var(--pl-surface-subtle, var(--co-surface-subtle, #f1f5f9));
+    border-color: var(--pl-ink-2, var(--co-ink-2, #2e4054));
+  }
+  body:not(:has(.sidebar.usuario)) .pl-notif-permiso:focus-visible {
+    outline: 2px solid var(--pl-acc-osc, var(--co-ink-2, #2b5c8a));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body:not(:has(.sidebar.usuario)) .pl-notif-btn,
+    body:not(:has(.sidebar.usuario)) .pl-notif-modal[open] {
+      animation: none;
+      transition: none;
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    body:not(:has(.sidebar.usuario)) .pl-notif-modal::backdrop {
+      background: rgba(14, 23, 38, 0.65);
+      backdrop-filter: none;
     }
   }
 </style>
@@ -346,22 +606,42 @@
 
   const btn = document.getElementById("plNotifBtn") as HTMLButtonElement | null;
   const badge = document.getElementById("plNotifBadge") as HTMLElement | null;
-  const modal = document.getElementById("plNotifModal") as HTMLDialogElement | null;
+  const modal = document.getElementById(
+    "plNotifModal",
+  ) as HTMLDialogElement | null;
   const list = document.getElementById("plNotifList") as HTMLElement | null;
-  const tabCount = document.getElementById("plNotifTabCount") as HTMLElement | null;
-  const btnMarkAll = document.getElementById("plNotifMarkAll") as HTMLButtonElement | null;
-  const btnClose = document.getElementById("plNotifClose") as HTMLButtonElement | null;
+  const tabCount = document.getElementById(
+    "plNotifTabCount",
+  ) as HTMLElement | null;
+  const btnMarkAll = document.getElementById(
+    "plNotifMarkAll",
+  ) as HTMLButtonElement | null;
+  const btnClose = document.getElementById(
+    "plNotifClose",
+  ) as HTMLButtonElement | null;
+  const footPerm = document.getElementById("plNotifFoot") as HTMLElement | null;
+  const btnPermiso = document.getElementById("plNotifPermiso") as HTMLButtonElement | null;
 
   if (btn && badge && modal && list && tabCount && btnMarkAll && btnClose) {
-    const rol = document.querySelector<HTMLElement>(".sidebar")?.dataset.rol ?? "Usuario";
+    const rol =
+      document.querySelector<HTMLElement>(".sidebar")?.dataset.rol ?? "Usuario";
+    const esModalUnico = rol !== "Usuario";
     let tabActual: "todas" | "noleidas" = "todas";
     let notificaciones: any[] = [];
     let noLeidas = 0;
 
+    function abrirModal() {
+      cargarNotificaciones();
+      if (!modal!.open) modal!.showModal();
+    }
+
     function tiempoRelativo(iso: string): string {
       const f = new Date(iso);
       if (Number.isNaN(f.getTime())) return "";
-      const diffSeg = Math.max(0, Math.floor((Date.now() - f.getTime()) / 1000));
+      const diffSeg = Math.max(
+        0,
+        Math.floor((Date.now() - f.getTime()) / 1000),
+      );
       if (diffSeg < 60) return "Ahora";
       const mins = Math.floor(diffSeg / 60);
       if (mins < 60) return `Hace ${mins} min`;
@@ -379,12 +659,18 @@
       badge.textContent = cantidad > 99 ? "99+" : String(cantidad);
       tabCount.textContent = `(${cantidad})`;
       btnMarkAll.disabled = cantidad <= 0;
+      const navBadge = document.getElementById("navNotifBadge");
+      if (navBadge) {
+        navBadge.hidden = cantidad <= 0;
+        navBadge.textContent = cantidad > 99 ? "99+" : String(cantidad);
+      }
     }
 
     function renderLista() {
-      const visibles = tabActual === "noleidas"
-        ? notificaciones.filter((n) => !n.leida)
-        : notificaciones;
+      const visibles =
+        tabActual === "noleidas"
+          ? notificaciones.filter((n) => !n.leida)
+          : notificaciones;
 
       if (!visibles.length) {
         list.innerHTML = `<div class="pl-notif-empty">${
@@ -395,7 +681,9 @@
         return;
       }
 
-      list.innerHTML = visibles.map((n) => `
+      list.innerHTML = visibles
+        .map(
+          (n) => `
         <div class="pl-notif-row ${n.leida ? "" : "pl-notif-row--unread"}" role="button" tabindex="0" data-id="${Number(n.notificacionID)}" data-tipo="${esc(n.tipoNotificacion)}" data-leida="${n.leida ? "1" : "0"}">
           <span class="pl-notif-ico"><i class="bi ${iconoNotificacion(n.tipoNotificacion)}" aria-hidden="true"></i></span>
           <span class="pl-notif-body">
@@ -409,7 +697,9 @@
             <span class="pl-notif-time">${esc(tiempoRelativo(n.fechaCreacion))}</span>
           </span>
         </div>
-      `).join("");
+      `,
+        )
+        .join("");
     }
 
     async function cargarNotificaciones() {
@@ -423,10 +713,43 @@
       }
     }
 
-    btn.addEventListener("click", () => {
-      cargarNotificaciones();
-      modal.showModal();
-    });
+    btn.addEventListener("click", abrirModal);
+
+    if (esModalUnico) {
+      document.addEventListener("click", (ev) => {
+        const link = (ev.target as HTMLElement).closest<HTMLAnchorElement>(
+          'a[href="/notificaciones"], a[href="/notificaciones/"]',
+        );
+        if (!link) return;
+        ev.preventDefault();
+        abrirModal();
+      });
+
+      document.addEventListener("panel:abrir-notificaciones", abrirModal);
+
+      if (footPerm && btnPermiso) {
+        const linkFoot = footPerm.querySelector<HTMLAnchorElement>(".pl-notif-foot-link");
+        if (linkFoot) linkFoot.hidden = true;
+
+        if ("Notification" in window && Notification.permission === "default") {
+          footPerm.hidden = false;
+          btnPermiso.hidden = false;
+          btnPermiso.addEventListener("click", async () => {
+            const r = await Notification.requestPermission();
+            btnPermiso.hidden = true;
+            footPerm.hidden = true;
+            aviso(
+              r === "granted"
+                ? "Avisos del navegador activados"
+                : "No se activaron los avisos del navegador",
+              r === "granted" ? "ok" : "error",
+            );
+          });
+        } else {
+          footPerm.hidden = true;
+        }
+      }
+    }
 
     btnClose.addEventListener("click", () => modal.close());
 
@@ -434,17 +757,21 @@
       if (ev.target === modal) modal.close();
     });
 
-    modal.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tabBtn) => {
-      tabBtn.addEventListener("click", () => {
-        tabActual = tabBtn.dataset.tab === "noleidas" ? "noleidas" : "todas";
-        modal.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((t) => {
-          const activo = t === tabBtn;
-          t.classList.toggle("is-active", activo);
-          t.setAttribute("aria-selected", activo ? "true" : "false");
+    modal
+      .querySelectorAll<HTMLButtonElement>("[data-tab]")
+      .forEach((tabBtn) => {
+        tabBtn.addEventListener("click", () => {
+          tabActual = tabBtn.dataset.tab === "noleidas" ? "noleidas" : "todas";
+          modal
+            .querySelectorAll<HTMLButtonElement>("[data-tab]")
+            .forEach((t) => {
+              const activo = t === tabBtn;
+              t.classList.toggle("is-active", activo);
+              t.setAttribute("aria-selected", activo ? "true" : "false");
+            });
+          renderLista();
         });
-        renderLista();
       });
-    });
 
     btnMarkAll.addEventListener("click", async () => {
       try {
@@ -453,24 +780,32 @@
         actualizarBadge(0);
         renderLista();
         aviso("Notificaciones marcadas como leídas");
-        document.dispatchEvent(new CustomEvent("avisos:actualizados", { detail: { noLeidas: 0 } }));
+        document.dispatchEvent(
+          new CustomEvent("avisos:actualizados", { detail: { noLeidas: 0 } }),
+        );
       } catch (e) {
         aviso((e as Error).message, "error");
       }
     });
 
     list.addEventListener("click", async (ev) => {
-      const btnRead = (ev.target as HTMLElement).closest<HTMLButtonElement>("[data-mark-read]");
+      const btnRead = (ev.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-mark-read]",
+      );
       if (btnRead) {
         ev.stopPropagation();
         const id = Number(btnRead.dataset.markRead);
         btnRead.disabled = true;
         try {
           await api(`/notificaciones/${id}/leida`, "PATCH");
-          notificaciones = notificaciones.map((n) => (Number(n.notificacionID) === id ? { ...n, leida: true } : n));
+          notificaciones = notificaciones.map((n) =>
+            Number(n.notificacionID) === id ? { ...n, leida: true } : n,
+          );
           actualizarBadge(Math.max(0, noLeidas - 1));
           renderLista();
-          document.dispatchEvent(new CustomEvent("avisos:actualizados", { detail: { noLeidas } }));
+          document.dispatchEvent(
+            new CustomEvent("avisos:actualizados", { detail: { noLeidas } }),
+          );
         } catch (e) {
           aviso((e as Error).message, "error");
           btnRead.disabled = false;
@@ -483,12 +818,14 @@
       const tipo = item.dataset.tipo ?? "";
       if (item.dataset.leida === "0") {
         api(`/notificaciones/${id}/leida`, "PATCH").catch(() => {});
-        notificaciones = notificaciones.map((n) => (Number(n.notificacionID) === id ? { ...n, leida: true } : n));
+        notificaciones = notificaciones.map((n) =>
+          Number(n.notificacionID) === id ? { ...n, leida: true } : n,
+        );
         actualizarBadge(Math.max(0, noLeidas - 1));
         renderLista();
       }
       const destino = enlaceNotificacion(tipo, rol);
-      if (destino && destino !== location.pathname) {
+      if (destino && (!esModalUnico || destino !== "/notificaciones") && destino !== location.pathname) {
         modal.close();
         location.href = destino;
       }
@@ -501,6 +838,14 @@
       }
       if (modal.open) cargarNotificaciones();
     });
+
+    if (esModalUnico && new URLSearchParams(location.search).get("notificaciones") === "1") {
+      const params = new URLSearchParams(location.search);
+      params.delete("notificaciones");
+      const query = params.toString();
+      history.replaceState(null, "", location.pathname + (query ? `?${query}` : "") + location.hash);
+      abrirModal();
+    }
 
     api("/notificaciones?soloNoLeidas=1")
       .then((d) => actualizarBadge(Number(d.noLeidas ?? 0)))

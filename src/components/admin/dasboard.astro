@@ -103,7 +103,7 @@ const iconoEstadoSolicitud = (estado: string) => {
 
   {resumen && (
     <>
-      <section class="pl-kpis" aria-label="Totales">
+      <section class="pl-kpis pl-kpis--6" aria-label="Totales">
         <div class="pl-kpi pl-kpi--destacado">
           <div class="pl-kpi-top"><span class="pl-kpi-lbl">Propiedades</span><span class="pl-kpi-ico"><i class="bi bi-houses" aria-hidden="true"></i></span></div>
           <b class="pl-kpi-val">{resumen.totales.propiedades}</b>
@@ -132,170 +132,168 @@ const iconoEstadoSolicitud = (estado: string) => {
 
       <ResumenPanel />
 
-      <div class="pl-split">
-        <div class="pl-stack">
-          {resumen.alertas && (
-            <article class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Alertas y pendientes</h2>
-                    <small>Puntos críticos que requieren atención en tu inmobiliaria.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                <a class="pl-breakdown-row" href="/admin/propiedades" style="text-decoration:none">
-                  <span class="pl-breakdown-dot"><i class="bi bi-image" aria-hidden="true"></i></span>
-                  <span class="pl-breakdown-label">Propiedades sin fotos</span>
-                  <span class={`fn-chip ${resumen.alertas.propiedadesSinFotos ? "fn-chip--pend" : "fn-chip--ok"}`}>{resumen.alertas.propiedadesSinFotos}</span>
-                </a>
-                <a class="pl-breakdown-row" href="/admin/propiedades" style="text-decoration:none">
-                  <span class="pl-breakdown-dot"><i class="bi bi-person-exclamation" aria-hidden="true"></i></span>
-                  <span class="pl-breakdown-label">Propiedades sin agente asignado</span>
-                  <span class={`fn-chip ${resumen.alertas.propiedadesSinAgente ? "fn-chip--pend" : "fn-chip--ok"}`}>{resumen.alertas.propiedadesSinAgente}</span>
-                </a>
-                <a class="pl-breakdown-row" href="/admin/solicitudes" style="text-decoration:none">
-                  <span class="pl-breakdown-dot"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
-                  <span class="pl-breakdown-label">Solicitudes sin aceptar (+24 h)</span>
-                  <span class={`fn-chip ${resumen.alertas.solicitudesSinAceptar24h ? "fn-chip--mal" : "fn-chip--ok"}`}>{resumen.alertas.solicitudesSinAceptar24h}</span>
-                </a>
-                <a class="pl-breakdown-row" href="/admin/constructoras" style="text-decoration:none">
-                  <span class="pl-breakdown-dot"><i class="bi bi-hammer" aria-hidden="true"></i></span>
-                  <span class="pl-breakdown-label">Constructoras pendientes de activación</span>
-                  <span class={`fn-chip ${resumen.alertas.constructorasPendientes ? "fn-chip--pend" : "fn-chip--ok"}`}>{resumen.alertas.constructorasPendientes}</span>
-                </a>
-              </div>
-            </article>
-          )}
-
-          <div class="pl-estados-grid">
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico"><i class="bi bi-houses" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Propiedades por estado</h2>
-                    <small>Distribución del catálogo.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.propiedadesPorEstado.map((p) => (
-                  <div class="pl-breakdown-row">
-                    <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProp(p.estado)}`} aria-hidden="true"></i></span>
-                    <span class="pl-breakdown-label">{p.estado}</span>
-                    <span class="pl-breakdown-value">{p.total}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-building-fill-up" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Proyectos por estado</h2>
-                    <small>Avance de proyectos.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.proyectosPorEstado.map((p) => (
-                  <div class="pl-breakdown-row">
-                    <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProy(p.estadoProyectoID)}`} aria-hidden="true"></i></span>
-                    <span class="pl-breakdown-label">{nombreEstadoProy(p.estadoProyectoID)}</span>
-                    <span class="pl-breakdown-value">{p.total}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section class="pl-card" style="grid-column: 1 / -1">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico"><i class="bi bi-inbox" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Solicitudes de servicios por estado</h2>
-                    <small>Seguimiento de requerimientos recibidos.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {(resumen.solicitudesServiciosPorEstado ?? []).length === 0 ? (
-                  <p class="fn-muted" style="margin:0">Aún no hay solicitudes.</p>
-                ) : (
-                  resumen.solicitudesServiciosPorEstado.map((s) => (
-                    <div class="pl-breakdown-row">
-                      <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoSolicitud(s.estado)}`} aria-hidden="true"></i></span>
-                      <span class="pl-breakdown-label">{s.estado}</span>
-                      <span class="pl-breakdown-value">{s.total}</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </section>
-          </div>
-
+      <div class={resumen.alertas ? "pl-dash-pair" : "pl-stack"}>
+        {resumen.alertas && (
           <article class="pl-card">
             <div class="pl-card-head">
               <div class="pl-card-titulo">
-                <div class="pl-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+                <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i></div>
                 <div>
-                  <h2>Acciones rápidas</h2>
-                  <small>Accesos directos a los módulos de administración.</small>
+                  <h2>Alertas y pendientes</h2>
+                  <small>Puntos críticos que requieren atención en tu inmobiliaria.</small>
                 </div>
               </div>
             </div>
-            <div class="pl-acciones-grid">
-              <a class="pl-accion pl-accion--destacada" href="/admin/propiedades">
-                <span class="pl-accion-ico"><i class="bi bi-houses" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Propiedades</strong><small>Catálogo y precios</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            <div class="pl-breakdown-list">
+              <a class="pl-breakdown-row" href="/admin/propiedades" style="text-decoration:none">
+                <span class="pl-breakdown-dot"><i class="bi bi-image" aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">Propiedades sin fotos</span>
+                <span class={`fn-chip ${resumen.alertas.propiedadesSinFotos ? "fn-chip--pend" : "fn-chip--ok"}`}>{resumen.alertas.propiedadesSinFotos}</span>
               </a>
-              <a class="pl-accion" href="/admin/proyectos">
-                <span class="pl-accion-ico"><i class="bi bi-building-fill-up" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Proyectos</strong><small>Obras y avances</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              <a class="pl-breakdown-row" href="/admin/propiedades" style="text-decoration:none">
+                <span class="pl-breakdown-dot"><i class="bi bi-person-exclamation" aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">Propiedades sin agente asignado</span>
+                <span class={`fn-chip ${resumen.alertas.propiedadesSinAgente ? "fn-chip--pend" : "fn-chip--ok"}`}>{resumen.alertas.propiedadesSinAgente}</span>
               </a>
-              <a class="pl-accion" href="/admin/constructoras">
-                <span class="pl-accion-ico"><i class="bi bi-hammer" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Constructoras</strong><small>Empresas vinculadas</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              <a class="pl-breakdown-row" href="/admin/solicitudes" style="text-decoration:none">
+                <span class="pl-breakdown-dot"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">Solicitudes sin aceptar (+24 h)</span>
+                <span class={`fn-chip ${resumen.alertas.solicitudesSinAceptar24h ? "fn-chip--mal" : "fn-chip--ok"}`}>{resumen.alertas.solicitudesSinAceptar24h}</span>
               </a>
-              <a class="pl-accion" href="/admin/servicios">
-                <span class="pl-accion-ico"><i class="bi bi-tools" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Servicios</strong><small>Catálogo técnico</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/admin/solicitudes">
-                <span class="pl-accion-ico"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Solicitudes</strong><small>Peticiones recibidas</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/admin/mantenimiento">
-                <span class="pl-accion-ico"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Mantenimiento</strong><small>Asignación y control</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/admin/agentes">
-                <span class="pl-accion-ico"><i class="bi bi-person-badge-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Agentes</strong><small>Cuentas de equipo</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/admin/agenda">
-                <span class="pl-accion-ico"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Agenda</strong><small>Citas programadas</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+              <a class="pl-breakdown-row" href="/admin/constructoras" style="text-decoration:none">
+                <span class="pl-breakdown-dot"><i class="bi bi-hammer" aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">Constructoras pendientes de activación</span>
+                <span class={`fn-chip ${resumen.alertas.constructorasPendientes ? "fn-chip--pend" : "fn-chip--ok"}`}>{resumen.alertas.constructorasPendientes}</span>
               </a>
             </div>
           </article>
-        </div>
+        )}
 
         <UltimasNotifsCard />
       </div>
+
+      <div class="pl-estados-grid pl-estados-grid--3">
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico"><i class="bi bi-houses" aria-hidden="true"></i></div>
+              <div>
+                <h2>Propiedades por estado</h2>
+                <small>Distribución del catálogo.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.propiedadesPorEstado.map((p) => (
+              <div class="pl-breakdown-row">
+                <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProp(p.estado)}`} aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">{p.estado}</span>
+                <span class="pl-breakdown-value">{p.total}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-building-fill-up" aria-hidden="true"></i></div>
+              <div>
+                <h2>Proyectos por estado</h2>
+                <small>Avance de proyectos.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.proyectosPorEstado.map((p) => (
+              <div class="pl-breakdown-row">
+                <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProy(p.estadoProyectoID)}`} aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">{nombreEstadoProy(p.estadoProyectoID)}</span>
+                <span class="pl-breakdown-value">{p.total}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico"><i class="bi bi-inbox" aria-hidden="true"></i></div>
+              <div>
+                <h2>Solicitudes de servicios por estado</h2>
+                <small>Seguimiento de requerimientos recibidos.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {(resumen.solicitudesServiciosPorEstado ?? []).length === 0 ? (
+              <p class="fn-muted" style="margin:0">Aún no hay solicitudes.</p>
+            ) : (
+              resumen.solicitudesServiciosPorEstado.map((s) => (
+                <div class="pl-breakdown-row">
+                  <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoSolicitud(s.estado)}`} aria-hidden="true"></i></span>
+                  <span class="pl-breakdown-label">{s.estado}</span>
+                  <span class="pl-breakdown-value">{s.total}</span>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </div>
+
+      <article class="pl-card">
+        <div class="pl-card-head">
+          <div class="pl-card-titulo">
+            <div class="pl-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+            <div>
+              <h2>Acciones rápidas</h2>
+              <small>Accesos directos a los módulos de administración.</small>
+            </div>
+          </div>
+        </div>
+        <div class="pl-acciones-grid pl-acciones-grid--4">
+          <a class="pl-accion pl-accion--destacada" href="/admin/propiedades">
+            <span class="pl-accion-ico"><i class="bi bi-houses" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Propiedades</strong><small>Catálogo y precios</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/proyectos">
+            <span class="pl-accion-ico"><i class="bi bi-building-fill-up" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Proyectos</strong><small>Obras y avances</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/constructoras">
+            <span class="pl-accion-ico"><i class="bi bi-hammer" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Constructoras</strong><small>Empresas vinculadas</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/servicios">
+            <span class="pl-accion-ico"><i class="bi bi-tools" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Servicios</strong><small>Catálogo técnico</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/solicitudes">
+            <span class="pl-accion-ico"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Solicitudes</strong><small>Peticiones recibidas</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/mantenimiento">
+            <span class="pl-accion-ico"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Mantenimiento</strong><small>Asignación y control</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/agentes">
+            <span class="pl-accion-ico"><i class="bi bi-person-badge-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Agentes</strong><small>Cuentas de equipo</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/admin/agenda">
+            <span class="pl-accion-ico"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Agenda</strong><small>Citas programadas</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
     </>
   )}
 </div>

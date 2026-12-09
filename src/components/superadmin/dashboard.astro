@@ -88,7 +88,7 @@ const iconoEstadoProp = (estado: string) => {
 
   {resumen && (
     <>
-      <section class="pl-kpis" aria-label="Totales">
+      <section class="pl-kpis pl-kpis--6" aria-label="Totales">
         <div class="pl-kpi pl-kpi--destacado">
           <div class="pl-kpi-top"><span class="pl-kpi-lbl">Usuarios</span><span class="pl-kpi-ico"><i class="bi bi-people-fill" aria-hidden="true"></i></span></div>
           <b class="pl-kpi-val">{resumen.totales.usuarios}</b>
@@ -117,219 +117,217 @@ const iconoEstadoProp = (estado: string) => {
 
       <ResumenPanel />
 
-      <div class="pl-split">
-        <div class="pl-stack">
-          <!-- Cola de aprobaciones pendientes -->
-          <article class="pl-card" id="saAprobacionesCard">
-            <div class="pl-card-head">
-              <div class="pl-card-titulo">
-                <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Cola de aprobaciones pendientes</h2>
-                  <small>Activa rápidamente inmobiliarias y constructoras pendientes de aprobación.</small>
-                </div>
+      <div class="pl-dash-pair">
+        <!-- Cola de aprobaciones pendientes -->
+        <article class="pl-card" id="saAprobacionesCard">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></div>
+              <div>
+                <h2>Cola de aprobaciones pendientes</h2>
+                <small>Activa rápidamente inmobiliarias y constructoras pendientes de aprobación.</small>
               </div>
             </div>
-            <ul class="pl-notif-lista" id="saPendLista">
-              {((resumen.pendientes?.inmobiliarias?.length ?? 0) + (resumen.pendientes?.constructoras?.length ?? 0)) === 0 ? (
-                <li class="fn-vacio" style="padding:18px 12px"><i class="bi bi-check2-circle" aria-hidden="true"></i>No hay inmobiliarias ni constructoras pendientes por aprobar.</li>
-              ) : (
-                <>
-                  {(resumen.pendientes?.inmobiliarias ?? []).map((inm) => (
-                    <li class="pl-notif-item pl-notif-item--nueva">
-                      <div class="pl-notif-cuerpo">
-                        <strong>{inm.nombre} <span class="fn-chip fn-chip--pend">Inmobiliaria</span></strong>
-                        <p>{inm.ciudad ?? "Sin ciudad"}{inm.contacto ? ` · ${inm.contacto}` : ""}{inm.correo ? ` · ${inm.correo}` : ""}</p>
-                      </div>
-                      <button type="button" class="fn-btn fn-btn--mini" data-sa-aprobar="inmobiliaria" data-sa-id={inm.inmobiliariaID}>
-                        <i class="bi bi-check-lg" aria-hidden="true"></i> Activar
-                      </button>
-                    </li>
-                  ))}
-                  {(resumen.pendientes?.constructoras ?? []).map((con) => (
-                    <li class="pl-notif-item pl-notif-item--nueva">
-                      <div class="pl-notif-cuerpo">
-                        <strong>{con.nombre} <span class="fn-chip fn-chip--pend">Constructora</span></strong>
-                        <p>{con.ciudad ?? "Sin ciudad"}{con.contacto ? ` · ${con.contacto}` : ""}{con.correo ? ` · ${con.correo}` : ""}</p>
-                      </div>
-                      <button type="button" class="fn-btn fn-btn--mini" data-sa-aprobar="constructora" data-sa-id={con.constructoraID}>
-                        <i class="bi bi-check-lg" aria-hidden="true"></i> Activar
-                      </button>
-                    </li>
-                  ))}
-                </>
-              )}
-            </ul>
-          </article>
-
-          <div class="pl-estados-grid">
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico"><i class="bi bi-people" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Usuarios por rol</h2>
-                    <small>Cuentas registradas.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.usuariosPorRol.map((u) => (
-                  <div class="pl-breakdown-row">
-                    <span class="pl-breakdown-dot"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
-                    <span class="pl-breakdown-label">{u.nombreRol}</span>
-                    <span class="pl-breakdown-value">{u.total}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-hammer" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Constructoras por estado</h2>
-                    <small>Estado de operación.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.constructorasPorEstado.length === 0 ? (
-                  <p class="fn-muted" style="margin:0">Sin datos</p>
-                ) : (
-                  resumen.constructorasPorEstado.map((c) => (
-                    <div class="pl-breakdown-row">
-                      <span class="pl-breakdown-dot"><i class="bi bi-circle-fill" aria-hidden="true"></i></span>
-                      <span class="pl-breakdown-label">{c.estado}</span>
-                      <span class="pl-breakdown-value">{c.total}</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </section>
-
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico"><i class="bi bi-houses" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Propiedades por estado</h2>
-                    <small>Catálogo global.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.propiedadesPorEstado.map((p) => (
-                  <div class="pl-breakdown-row">
-                    <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProp(p.estado ?? "")}`} aria-hidden="true"></i></span>
-                    <span class="pl-breakdown-label">{p.estado}</span>
-                    <span class="pl-breakdown-value">{p.total}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            <section class="pl-card">
-              <div class="pl-card-head">
-                <div class="pl-card-titulo">
-                  <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-building-fill-up" aria-hidden="true"></i></div>
-                  <div>
-                    <h2>Proyectos por estado</h2>
-                    <small>Avance general.</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pl-breakdown-list">
-                {resumen.proyectosPorEstado.map((p) => (
-                  <div class="pl-breakdown-row">
-                    <span class="pl-breakdown-dot"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>
-                    <span class="pl-breakdown-label">{nombreEstadoProy(p.estadoProyectoID)}</span>
-                    <span class="pl-breakdown-value">{p.total}</span>
-                  </div>
-                ))}
-              </div>
-            </section>
           </div>
-
-          <!-- Actividad reciente -->
-          <article class="pl-card">
-            <div class="pl-card-head">
-              <div class="pl-card-titulo">
-                <div class="pl-card-ico"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Actividad reciente de cuentas</h2>
-                  <small>Últimos usuarios registrados en la plataforma.</small>
-                </div>
-              </div>
-              <div class="fn-acciones">
-                <button type="button" class="fn-btn fn-btn--sec fn-btn--mini" id="saExportActCsv"><i class="bi bi-download" aria-hidden="true"></i> CSV</button>
-                <a class="fn-btn fn-btn--sec fn-btn--mini" href="/superadmin/usuarios">Ver todos</a>
-              </div>
-            </div>
-            {(resumen.actividadReciente ?? []).length === 0 ? (
-              <p class="fn-muted" style="margin:0">Sin registros recientes.</p>
+          <ul class="pl-notif-lista" id="saPendLista">
+            {((resumen.pendientes?.inmobiliarias?.length ?? 0) + (resumen.pendientes?.constructoras?.length ?? 0)) === 0 ? (
+              <li class="fn-vacio" style="padding:18px 12px"><i class="bi bi-check2-circle" aria-hidden="true"></i>No hay inmobiliarias ni constructoras pendientes por aprobar.</li>
             ) : (
-              <div class="fn-tabla-wrap">
-                <table class="fn-tabla" id="saActTabla" style="min-width:520px">
-                  <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Registro</th></tr></thead>
-                  <tbody>
-                    {(resumen.actividadReciente ?? []).map((u) => (
-                      <tr>
-                        <td><strong>{u.nombre}</strong><br><small class="fn-muted">{u.correo}</small></td>
-                        <td>{u.nombreRol}</td>
-                        <td><span class={`fn-chip ${u.estadoCuenta === "Activa" ? "fn-chip--ok" : "fn-chip--mal"}`}>{u.estadoCuenta}</span></td>
-                        <td>{u.fechaRegistro ? new Date(u.fechaRegistro).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" }) : "—"}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <>
+                {(resumen.pendientes?.inmobiliarias ?? []).map((inm) => (
+                  <li class="pl-notif-item pl-notif-item--nueva">
+                    <div class="pl-notif-cuerpo">
+                      <strong>{inm.nombre} <span class="fn-chip fn-chip--pend">Inmobiliaria</span></strong>
+                      <p>{inm.ciudad ?? "Sin ciudad"}{inm.contacto ? ` · ${inm.contacto}` : ""}{inm.correo ? ` · ${inm.correo}` : ""}</p>
+                    </div>
+                    <button type="button" class="fn-btn fn-btn--mini" data-sa-aprobar="inmobiliaria" data-sa-id={inm.inmobiliariaID}>
+                      <i class="bi bi-check-lg" aria-hidden="true"></i> Activar
+                    </button>
+                  </li>
+                ))}
+                {(resumen.pendientes?.constructoras ?? []).map((con) => (
+                  <li class="pl-notif-item pl-notif-item--nueva">
+                    <div class="pl-notif-cuerpo">
+                      <strong>{con.nombre} <span class="fn-chip fn-chip--pend">Constructora</span></strong>
+                      <p>{con.ciudad ?? "Sin ciudad"}{con.contacto ? ` · ${con.contacto}` : ""}{con.correo ? ` · ${con.correo}` : ""}</p>
+                    </div>
+                    <button type="button" class="fn-btn fn-btn--mini" data-sa-aprobar="constructora" data-sa-id={con.constructoraID}>
+                      <i class="bi bi-check-lg" aria-hidden="true"></i> Activar
+                    </button>
+                  </li>
+                ))}
+              </>
             )}
-          </article>
-
-          <article class="pl-card">
-            <div class="pl-card-head">
-              <div class="pl-card-titulo">
-                <div class="pl-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Acciones rápidas</h2>
-                  <small>Accesos directos a la gestión global.</small>
-                </div>
-              </div>
-            </div>
-            <div class="pl-acciones-grid">
-              <a class="pl-accion pl-accion--destacada" href="/superadmin/usuarios">
-                <span class="pl-accion-ico"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Usuarios</strong><small>Cuentas y roles</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/superadmin/inmobiliarias">
-                <span class="pl-accion-ico"><i class="bi bi-shop" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Inmobiliarias</strong><small>Empresas y agentes</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/superadmin/constructoras">
-                <span class="pl-accion-ico"><i class="bi bi-hammer" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Constructoras</strong><small>Cuentas de acceso</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/notificaciones">
-                <span class="pl-accion-ico"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Notificaciones</strong><small>Historial completo</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-              <a class="pl-accion" href="/superadmin/perfil">
-                <span class="pl-accion-ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
-                <span class="pl-accion-txt"><strong>Mi perfil</strong><small>Datos y contraseña</small></span>
-                <i class="bi bi-chevron-right" aria-hidden="true"></i>
-              </a>
-            </div>
-          </article>
-        </div>
+          </ul>
+        </article>
 
         <UltimasNotifsCard />
       </div>
+
+      <div class="pl-estados-grid pl-estados-grid--4">
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico"><i class="bi bi-people" aria-hidden="true"></i></div>
+              <div>
+                <h2>Usuarios por rol</h2>
+                <small>Cuentas registradas.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.usuariosPorRol.map((u) => (
+              <div class="pl-breakdown-row">
+                <span class="pl-breakdown-dot"><i class="bi bi-person-badge" aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">{u.nombreRol}</span>
+                <span class="pl-breakdown-value">{u.total}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-hammer" aria-hidden="true"></i></div>
+              <div>
+                <h2>Constructoras por estado</h2>
+                <small>Estado de operación.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.constructorasPorEstado.length === 0 ? (
+              <p class="fn-muted" style="margin:0">Sin datos</p>
+            ) : (
+              resumen.constructorasPorEstado.map((c) => (
+                <div class="pl-breakdown-row">
+                  <span class="pl-breakdown-dot"><i class="bi bi-circle-fill" aria-hidden="true"></i></span>
+                  <span class="pl-breakdown-label">{c.estado}</span>
+                  <span class="pl-breakdown-value">{c.total}</span>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico"><i class="bi bi-houses" aria-hidden="true"></i></div>
+              <div>
+                <h2>Propiedades por estado</h2>
+                <small>Catálogo global.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.propiedadesPorEstado.map((p) => (
+              <div class="pl-breakdown-row">
+                <span class="pl-breakdown-dot"><i class={`bi ${iconoEstadoProp(p.estado ?? "")}`} aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">{p.estado}</span>
+                <span class="pl-breakdown-value">{p.total}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="pl-card">
+          <div class="pl-card-head">
+            <div class="pl-card-titulo">
+              <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-building-fill-up" aria-hidden="true"></i></div>
+              <div>
+                <h2>Proyectos por estado</h2>
+                <small>Avance general.</small>
+              </div>
+            </div>
+          </div>
+          <div class="pl-breakdown-list">
+            {resumen.proyectosPorEstado.map((p) => (
+              <div class="pl-breakdown-row">
+                <span class="pl-breakdown-dot"><i class="bi bi-clipboard2-pulse" aria-hidden="true"></i></span>
+                <span class="pl-breakdown-label">{nombreEstadoProy(p.estadoProyectoID)}</span>
+                <span class="pl-breakdown-value">{p.total}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <!-- Actividad reciente a ancho completo -->
+      <article class="pl-card">
+        <div class="pl-card-head">
+          <div class="pl-card-titulo">
+            <div class="pl-card-ico"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+            <div>
+              <h2>Actividad reciente de cuentas</h2>
+              <small>Últimos usuarios registrados en la plataforma.</small>
+            </div>
+          </div>
+          <div class="fn-acciones">
+            <button type="button" class="fn-btn fn-btn--sec fn-btn--mini" id="saExportActCsv"><i class="bi bi-download" aria-hidden="true"></i> CSV</button>
+            <a class="fn-btn fn-btn--sec fn-btn--mini" href="/superadmin/usuarios">Ver todos</a>
+          </div>
+        </div>
+        {(resumen.actividadReciente ?? []).length === 0 ? (
+          <p class="fn-muted" style="margin:0">Sin registros recientes.</p>
+        ) : (
+          <div class="fn-tabla-wrap">
+            <table class="fn-tabla" id="saActTabla" style="min-width:520px">
+              <thead><tr><th>Usuario</th><th>Rol</th><th>Estado</th><th>Registro</th></tr></thead>
+              <tbody>
+                {(resumen.actividadReciente ?? []).map((u) => (
+                  <tr>
+                    <td><strong>{u.nombre}</strong><br><small class="fn-muted">{u.correo}</small></td>
+                    <td>{u.nombreRol}</td>
+                    <td><span class={`fn-chip ${u.estadoCuenta === "Activa" ? "fn-chip--ok" : "fn-chip--mal"}`}>{u.estadoCuenta}</span></td>
+                    <td>{u.fechaRegistro ? new Date(u.fechaRegistro).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" }) : "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </article>
+
+      <article class="pl-card">
+        <div class="pl-card-head">
+          <div class="pl-card-titulo">
+            <div class="pl-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+            <div>
+              <h2>Acciones rápidas</h2>
+              <small>Accesos directos a la gestión global.</small>
+            </div>
+          </div>
+        </div>
+        <div class="pl-acciones-grid pl-acciones-grid--5">
+          <a class="pl-accion pl-accion--destacada" href="/superadmin/usuarios">
+            <span class="pl-accion-ico"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Usuarios</strong><small>Cuentas y roles</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/superadmin/inmobiliarias">
+            <span class="pl-accion-ico"><i class="bi bi-shop" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Inmobiliarias</strong><small>Empresas y agentes</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/superadmin/constructoras">
+            <span class="pl-accion-ico"><i class="bi bi-hammer" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Constructoras</strong><small>Cuentas de acceso</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/notificaciones">
+            <span class="pl-accion-ico"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Notificaciones</strong><small>Bandeja de avisos</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+          <a class="pl-accion" href="/superadmin/perfil">
+            <span class="pl-accion-ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+            <span class="pl-accion-txt"><strong>Mi perfil</strong><small>Datos y contraseña</small></span>
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
     </>
   )}
 </div>

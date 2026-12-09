@@ -28,7 +28,7 @@ import NotifModalPanel from "../funciones/NotifModalPanel.astro";
 
   <!-- Estadísticas unificadas -->
   <section id="dash-content" class="co-stack d-none">
-    <div class="co-kpis" aria-label="Indicadores de la constructora">
+    <div class="co-kpis co-kpis--4" aria-label="Indicadores de la constructora">
       <div class="co-kpi co-kpi--destacado">
         <div class="co-kpi-top">
           <span class="co-kpi-lbl">Propiedades</span>
@@ -61,97 +61,23 @@ import NotifModalPanel from "../funciones/NotifModalPanel.astro";
 
     <ResumenPanel />
 
-    <!-- Distribución 2 columnas: Estados + Acciones rápidas | Últimas 5 notificaciones -->
-    <div class="co-split">
-      <div class="co-stack">
-        <div class="dc-estados-grid">
-          <article class="co-card">
-            <div class="co-card-head">
-              <div class="co-card-titulo">
-                <div class="co-card-ico"><i class="bi bi-house-door-fill" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Propiedades por estado</h2>
-                  <small>Distribución actual de tu catálogo.</small>
-                </div>
-              </div>
+    <!-- Fila 1 equilibrada: Mantenimientos pendientes | Últimas 5 notificaciones -->
+    <div class="co-dash-pair">
+      <article class="co-card">
+        <div class="co-card-head">
+          <div class="co-card-titulo">
+            <div class="co-card-ico co-card-ico--oro"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></div>
+            <div>
+              <h2>Mantenimientos pendientes por asignar</h2>
+              <small id="dcMantSub">Cargando solicitudes…</small>
             </div>
-            <ul id="lista-prop-estado" class="stat-list"></ul>
-          </article>
-
-          <article class="co-card">
-            <div class="co-card-head">
-              <div class="co-card-titulo">
-                <div class="co-card-ico co-card-ico--oro"><i class="bi bi-kanban-fill" aria-hidden="true"></i></div>
-                <div>
-                  <h2>Proyectos por estado</h2>
-                  <small>Seguimiento de obras activas.</small>
-                </div>
-              </div>
-            </div>
-            <ul id="lista-proy-estado" class="stat-list"></ul>
-          </article>
+          </div>
+          <a class="fn-btn fn-btn--sec fn-btn--mini" href="/constructora/mantenimiento">Gestionar</a>
         </div>
-
-        <article class="co-card">
-          <div class="co-card-head">
-            <div class="co-card-titulo">
-              <div class="co-card-ico co-card-ico--oro"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></div>
-              <div>
-                <h2>Mantenimientos pendientes por asignar</h2>
-                <small id="dcMantSub">Cargando solicitudes…</small>
-              </div>
-            </div>
-            <a class="fn-btn fn-btn--sec fn-btn--mini" href="/constructora/mantenimiento">Gestionar</a>
-          </div>
-          <ul class="co-notif-lista" id="dcMantLista">
-            <li class="fn-muted">Cargando…</li>
-          </ul>
-        </article>
-
-        <article class="co-card">
-          <div class="co-card-head">
-            <div class="co-card-titulo">
-              <div class="co-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
-              <div>
-                <h2>Acciones rápidas</h2>
-                <small>Accesos directos a la gestión diaria de tu constructora.</small>
-              </div>
-            </div>
-          </div>
-          <div class="co-acciones-grid">
-            <a class="co-accion co-accion--destacada" href="/constructora/proyectos">
-              <span class="co-accion-ico"><i class="bi bi-buildings-fill" aria-hidden="true"></i></span>
-              <span class="co-accion-txt"><strong>Proyectos</strong><small>Obras y avances</small></span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-            <a class="co-accion" href="/constructora/propiedades">
-              <span class="co-accion-ico"><i class="bi bi-house-fill" aria-hidden="true"></i></span>
-              <span class="co-accion-txt"><strong>Propiedades</strong><small>Catálogo y precios</small></span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-            <a class="co-accion" href="/constructora/trabajadores">
-              <span class="co-accion-ico"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
-              <span class="co-accion-txt"><strong>Trabajadores</strong><small>Cuentas del equipo</small></span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-            <a class="co-accion" href="/constructora/mantenimiento">
-              <span class="co-accion-ico"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></span>
-              <span class="co-accion-txt"><strong>Mantenimiento</strong><small>Asignar solicitudes</small></span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-            <a class="co-accion" href="/notificaciones">
-              <span class="co-accion-ico"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
-              <span class="co-accion-txt"><strong>Notificaciones</strong><small>Historial completo</small></span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-            <a class="co-accion" href="/constructora/perfil">
-              <span class="co-accion-ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
-              <span class="co-accion-txt"><strong>Perfil</strong><small>Logo y datos</small></span>
-              <i class="bi bi-chevron-right" aria-hidden="true"></i>
-            </a>
-          </div>
-        </article>
-      </div>
+        <ul class="co-notif-lista" id="dcMantLista">
+          <li class="fn-muted">Cargando…</li>
+        </ul>
+      </article>
 
       <article class="co-card">
         <div class="co-card-head">
@@ -169,6 +95,80 @@ import NotifModalPanel from "../funciones/NotifModalPanel.astro";
         </ul>
       </article>
     </div>
+
+    <!-- Fila 2 equilibrada: Propiedades por estado | Proyectos por estado -->
+    <div class="co-dash-pair">
+      <article class="co-card">
+        <div class="co-card-head">
+          <div class="co-card-titulo">
+            <div class="co-card-ico"><i class="bi bi-house-door-fill" aria-hidden="true"></i></div>
+            <div>
+              <h2>Propiedades por estado</h2>
+              <small>Distribución actual de tu catálogo.</small>
+            </div>
+          </div>
+        </div>
+        <ul id="lista-prop-estado" class="stat-list"></ul>
+      </article>
+
+      <article class="co-card">
+        <div class="co-card-head">
+          <div class="co-card-titulo">
+            <div class="co-card-ico co-card-ico--oro"><i class="bi bi-kanban-fill" aria-hidden="true"></i></div>
+            <div>
+              <h2>Proyectos por estado</h2>
+              <small>Seguimiento de obras activas.</small>
+            </div>
+          </div>
+        </div>
+        <ul id="lista-proy-estado" class="stat-list"></ul>
+      </article>
+    </div>
+
+    <!-- Fila 3 ancho completo: Acciones rápidas 3x2 sin huecos -->
+    <article class="co-card">
+      <div class="co-card-head">
+        <div class="co-card-titulo">
+          <div class="co-card-ico"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></div>
+          <div>
+            <h2>Acciones rápidas</h2>
+            <small>Accesos directos a la gestión diaria de tu constructora.</small>
+          </div>
+        </div>
+      </div>
+      <div class="co-acciones-grid co-acciones-grid--3">
+        <a class="co-accion co-accion--destacada" href="/constructora/proyectos">
+          <span class="co-accion-ico"><i class="bi bi-buildings-fill" aria-hidden="true"></i></span>
+          <span class="co-accion-txt"><strong>Proyectos</strong><small>Obras y avances</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a class="co-accion" href="/constructora/propiedades">
+          <span class="co-accion-ico"><i class="bi bi-house-fill" aria-hidden="true"></i></span>
+          <span class="co-accion-txt"><strong>Propiedades</strong><small>Catálogo y precios</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a class="co-accion" href="/constructora/trabajadores">
+          <span class="co-accion-ico"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
+          <span class="co-accion-txt"><strong>Trabajadores</strong><small>Cuentas del equipo</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a class="co-accion" href="/constructora/mantenimiento">
+          <span class="co-accion-ico"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></span>
+          <span class="co-accion-txt"><strong>Mantenimiento</strong><small>Asignar solicitudes</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a class="co-accion" href="/notificaciones">
+          <span class="co-accion-ico"><i class="bi bi-bell-fill" aria-hidden="true"></i></span>
+          <span class="co-accion-txt"><strong>Notificaciones</strong><small>Bandeja de avisos</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+        <a class="co-accion" href="/constructora/perfil">
+          <span class="co-accion-ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
+          <span class="co-accion-txt"><strong>Perfil</strong><small>Logo y datos</small></span>
+          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </article>
   </section>
 </div>
 

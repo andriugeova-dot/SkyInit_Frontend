@@ -1,85 +1,120 @@
 ---
 import "../funciones/funciones.css";
-import "../funciones/panelUnificado.css";
 import "./perfil.css";
+import "../funciones/panelUnificado.css";
 import CambiarPassword from "../funciones/CambiarPassword.astro";
+import NotifModalPanel from "../funciones/NotifModalPanel.astro";
 ---
 
-<div class="perfil-page pl-page pl-perfil-page pl-theme-admin" style="max-width:1040px">
+<div class="perfil-page pl-page pl-perfil-page pl-theme-admin">
     <header class="pl-hero">
         <div class="pl-hero-info">
             <div class="pl-hero-tags">
-                <span class="pl-hero-tag"><i class="bi bi-person-badge" aria-hidden="true"></i> Administrador</span>
+                <span class="pl-hero-tag">
+                    <i class="bi bi-person-badge" aria-hidden="true"></i>{" "}
+                    Administrador
+                </span>
             </div>
             <h1>Mi perfil</h1>
-            <p>Datos de tu cuenta de administrador y seguridad de acceso.</p>
+            <p>Datos de tu cuenta de administrador, foto de perfil y seguridad de acceso.</p>
         </div>
         <div class="pl-hero-acc">
-            <a class="pl-hero-btn pl-hero-btn--sec" href="/admin"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al panel</a>
+            <a class="pl-hero-btn pl-hero-btn--sec" href="/admin">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al
+                panel
+            </a>
+            <NotifModalPanel />
         </div>
     </header>
 
-    <div class="pl-perfil-grid">
-        <aside class="pl-card logo-card">
-            <div class="pl-card-head" style="width:100%">
+    <section class="pl-card pl-perfil-banner" aria-label="Resumen de cuenta">
+        <div class="pl-perfil-banner-top">
+            <div class="pl-perfil-banner-id">
+                <div class="pl-perfil-avatar logo-preview" id="foto-preview">
+                    <span class="logo-placeholder" id="foto-placeholder">AD</span>
+                    <img id="foto-img" alt="Foto de perfil" hidden />
+                </div>
+                <div class="pl-perfil-banner-meta">
+                    <div class="pl-perfil-banner-name">
+                        <strong id="adminNombreVista">Administrador</strong>
+                        <span class="fn-chip fn-chip--prog" id="adminRolVista">Administrador</span>
+                    </div>
+                    <small class="fn-muted">Gestión operativa de inmobiliaria y catálogo</small>
+                </div>
+            </div>
+
+            <div class="pl-perfil-banner-acc">
+                <div class="pl-perfil-banner-btns">
+                    <label class="pl-hero-btn pl-hero-btn--sec pl-btn-compact" for="input-foto">
+                        <i class="bi bi-camera" aria-hidden="true"></i> Cambiar foto
+                    </label>
+                    <input type="file" id="input-foto" accept="image/jpeg,image/png,image/webp" hidden />
+                    <button type="button" class="pl-hero-btn pl-btn-compact" id="btn-subir-foto" disabled>
+                        <i class="bi bi-upload" aria-hidden="true"></i> Subir foto
+                    </button>
+                </div>
+                <small class="fn-muted">JPG, PNG o WebP · máx. 5 MB</small>
+            </div>
+        </div>
+
+        <div class="pl-perfil-meta-strip">
+            <div class="pl-perfil-meta-item">
+                <span>Rol de acceso</span>
+                <strong id="adminRolMeta">Administrador</strong>
+            </div>
+            <div class="pl-perfil-meta-item">
+                <span>Correo electrónico</span>
+                <strong id="adminCorreoVista">—</strong>
+            </div>
+            <div class="pl-perfil-meta-item">
+                <span>Teléfono de contacto</span>
+                <strong id="adminTelVista" style="font-variant-numeric:tabular-nums">—</strong>
+            </div>
+        </div>
+    </section>
+
+    <div class="pl-perfil-cols">
+        <section class="pl-card pl-perfil-card">
+            <div class="pl-card-head">
                 <div class="pl-card-titulo">
-                    <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-image-fill" aria-hidden="true"></i></div>
+                    <div class="pl-card-ico"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
                     <div>
-                        <h2>Foto</h2>
-                        <small>Imagen de perfil.</small>
+                        <h2>Datos personales</h2>
+                        <small>Actualiza tu nombre visible y teléfono.</small>
                     </div>
                 </div>
             </div>
-            <div class="logo-preview" id="foto-preview">
-                <span class="logo-placeholder" id="foto-placeholder">Sin foto</span>
-                <img id="foto-img" alt="Foto de perfil" hidden />
-            </div>
-            <label class="btn-file">
-                Elegir imagen
-                <input type="file" id="input-foto" accept="image/jpeg,image/png,image/webp" hidden />
-            </label>
-            <button type="button" class="btn btn-muted" id="btn-subir-foto" disabled>Subir foto</button>
-            <p class="hint">JPG, PNG o WebP · máx. 5 MB</p>
-        </aside>
-
-        <div class="pl-stack">
-            <section class="pl-card">
-                <div class="pl-card-head">
-                    <div class="pl-card-titulo">
-                        <div class="pl-card-ico"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
-                        <div>
-                            <h2>Datos personales</h2>
-                            <small>Actualiza tu nombre visible y teléfono.</small>
-                        </div>
-                    </div>
-                </div>
-                <form id="form-perfil">
-                    <label>Nombre *</label>
+            <form id="form-perfil" class="fn-form pl-perfil-form">
+                <label>Nombre completo *
                     <input type="text" id="f-nombre" required />
+                </label>
 
-                    <label>Correo</label>
-                    <input type="email" id="f-correo" disabled />
+                <div class="fn-fila">
+                    <label>Correo electrónico
+                        <input type="email" id="f-correo" disabled />
+                        <small class="fn-muted" style="font-weight:400"><i class="bi bi-lock-fill" aria-hidden="true"></i> El correo no puede modificarse</small>
+                    </label>
+                    <label>Teléfono
+                        <input type="tel" id="f-telefono" inputmode="tel" maxlength="20" />
+                    </label>
+                </div>
 
-                    <div class="row-2">
-                        <div>
-                            <label>Teléfono</label>
-                            <input type="text" id="f-telefono" />
-                        </div>
-                        <div>
-                            <label>Rol</label>
-                            <input type="text" id="f-rol" disabled />
-                        </div>
-                    </div>
+                <label>Rol asignado
+                    <input type="text" id="f-rol" disabled />
+                </label>
 
-                    <p id="form-msg" class="form-msg" hidden></p>
+                <p id="form-msg" class="form-msg" hidden></p>
 
-                    <button type="submit" class="btn btn-primary" id="btn-guardar">Guardar cambios</button>
-                </form>
-            </section>
+                <div class="pl-perfil-form-foot">
+                    <button type="submit" class="pl-hero-btn" id="btn-guardar">
+                        <i class="bi bi-floppy" aria-hidden="true"></i> Guardar cambios
+                    </button>
+                </div>
+            </form>
+        </section>
 
-            <div class="pl-perfil-pw">
-                <CambiarPassword />
-            </div>
+        <div class="pl-perfil-pw">
+            <CambiarPassword />
         </div>
     </div>
 </div>
@@ -89,23 +124,32 @@ import CambiarPassword from "../funciones/CambiarPassword.astro";
         var fotoFile = null;
         var BACKEND_PUBLIC = "/backend";
 
+        function inicialesDe(nombre) {
+        var p = String(nombre || "").trim().split(/\s+/).filter(Boolean);
+        if (!p.length) return "AD";
+        if (p.length === 1) return p[0].slice(0, 2).toUpperCase();
+        return (p[0][0] + p[1][0]).toUpperCase();
+        }
+
         function urlFoto(path) {
-        if (!path) return "";
-        if (path.indexOf("http") === 0) return path;
-        return BACKEND_PUBLIC + (path.charAt(0) === "/" ? path : "/" + path);
+            if (!path) return "";
+            if (path.indexOf("http") === 0) return path;
+            return (
+                BACKEND_PUBLIC + (path.charAt(0) === "/" ? path : "/" + path)
+            );
         }
 
         function mostrarFoto(path) {
-        var img = document.getElementById("foto-img");
-        var ph = document.getElementById("foto-placeholder");
-        if (path) {
-            img.src = urlFoto(path);
-            img.hidden = false;
-            ph.hidden = true;
-        } else {
-            img.hidden = true;
-            ph.hidden = false;
-        }
+            var img = document.getElementById("foto-img");
+            var ph = document.getElementById("foto-placeholder");
+            if (path) {
+                img.src = urlFoto(path);
+                img.hidden = false;
+                ph.hidden = true;
+            } else {
+                img.hidden = true;
+                ph.hidden = false;
+            }
         }
 
         function cargar() {
@@ -113,10 +157,20 @@ import CambiarPassword from "../funciones/CambiarPassword.astro";
             .then(function (r) { return r.json(); })
             .then(function (data) {
             var u = data.usuario || data;
-            document.getElementById("f-nombre").value = u.nombre || u.Nombre || "";
-            document.getElementById("f-correo").value = u.correo || u.Correo || "";
-            document.getElementById("f-telefono").value = u.telefono || u.Telefono || "";
-            document.getElementById("f-rol").value = u.nombreRol || u.rol || u.Rol || "";
+            var nombre = u.nombre || u.Nombre || "";
+            var correo = u.correo || u.Correo || "";
+            var telefono = u.telefono || u.Telefono || "";
+            var rol = u.nombreRol || u.rol || u.Rol || "Administrador";
+            document.getElementById("f-nombre").value = nombre;
+            document.getElementById("f-correo").value = correo;
+            document.getElementById("f-telefono").value = telefono;
+            document.getElementById("f-rol").value = rol;
+            document.getElementById("foto-placeholder").textContent = inicialesDe(nombre);
+            document.getElementById("adminNombreVista").textContent = nombre || "Administrador";
+            document.getElementById("adminRolVista").textContent = rol;
+            document.getElementById("adminRolMeta").textContent = rol;
+            document.getElementById("adminCorreoVista").textContent = correo || "Sin correo";
+            document.getElementById("adminTelVista").textContent = telefono || "Sin teléfono";
             mostrarFoto(u.fotoPerfil || u.FotoPerfil || null);
             })
             .catch(function () {
@@ -125,54 +179,69 @@ import CambiarPassword from "../funciones/CambiarPassword.astro";
             });
         }
 
-        document.getElementById("input-foto").addEventListener("change", function (e) {
-        var f = e.target.files && e.target.files[0];
-        fotoFile = f || null;
-        document.getElementById("btn-subir-foto").disabled = !fotoFile;
-        if (fotoFile) {
-            var reader = new FileReader();
-            reader.onload = function () {
-            var img = document.getElementById("foto-img");
-            img.src = reader.result;
-            img.hidden = false;
-            document.getElementById("foto-placeholder").hidden = true;
-            };
-            reader.readAsDataURL(fotoFile);
-        }
-        });
-
-        document.getElementById("btn-subir-foto").addEventListener("click", function () {
-        if (!fotoFile) return;
-        var fd = new FormData();
-        fd.append("foto", fotoFile); // ajusta al nombre que use tu API de perfil
-        fetch("/api/perfil/foto", { method: "POST", body: fd, credentials: "same-origin" })
-            .then(function (r) {
-            if (!r.ok) throw new Error("No se pudo subir");
-            return r.json();
-            })
-            .then(function (data) {
-            fotoFile = null;
-            document.getElementById("btn-subir-foto").disabled = true;
-            if (data.fotoPerfil || data.url) mostrarFoto(data.fotoPerfil || data.url);
-            alert("Foto actualizada");
-            })
-            .catch(function (err) {
-            alert(err.message || "Error al subir foto");
+        document
+            .getElementById("input-foto")
+            .addEventListener("change", function (e) {
+                var f = e.target.files && e.target.files[0];
+                fotoFile = f || null;
+                document.getElementById("btn-subir-foto").disabled = !fotoFile;
+                if (fotoFile) {
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        var img = document.getElementById("foto-img");
+                        img.src = reader.result;
+                        img.hidden = false;
+                        document.getElementById("foto-placeholder").hidden =
+                            true;
+                    };
+                    reader.readAsDataURL(fotoFile);
+                }
             });
-        });
 
-        document.getElementById("form-perfil").addEventListener("submit", function (e) {
-        e.preventDefault();
-        var msg = document.getElementById("form-msg");
-        msg.hidden = true;
+        document
+            .getElementById("btn-subir-foto")
+            .addEventListener("click", function () {
+                if (!fotoFile) return;
+                var fd = new FormData();
+                fd.append("foto", fotoFile); // ajusta al nombre que use tu API de perfil
+                fetch("/api/perfil/foto", {
+                    method: "POST",
+                    body: fd,
+                    credentials: "same-origin",
+                })
+                    .then(function (r) {
+                        if (!r.ok) throw new Error("No se pudo subir");
+                        return r.json();
+                    })
+                    .then(function (data) {
+                        fotoFile = null;
+                        document.getElementById("btn-subir-foto").disabled =
+                            true;
+                        if (data.fotoPerfil || data.url)
+                            mostrarFoto(data.fotoPerfil || data.url);
+                        alert("Foto actualizada");
+                    })
+                    .catch(function (err) {
+                        alert(err.message || "Error al subir foto");
+                    });
+            });
+
+        document
+            .getElementById("form-perfil")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+                var msg = document.getElementById("form-msg");
+                msg.hidden = true;
+        var nombre = document.getElementById("f-nombre").value.trim();
+        var telefono = document.getElementById("f-telefono").value.trim() || null;
 
         fetch("/api/perfil", {
             method: "PUT",
             credentials: "same-origin",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-            nombre: document.getElementById("f-nombre").value.trim(),
-            telefono: document.getElementById("f-telefono").value.trim() || null,
+            nombre: nombre,
+            telefono: telefono,
             }),
         })
             .then(function (r) {
@@ -181,6 +250,11 @@ import CambiarPassword from "../funciones/CambiarPassword.astro";
                 msg.textContent = "Cambios guardados";
                 msg.className = "form-msg ok";
                 msg.hidden = false;
+                document.getElementById("adminNombreVista").textContent = nombre || "Administrador";
+                document.getElementById("adminTelVista").textContent = telefono || "Sin teléfono";
+                if (document.getElementById("foto-img").hidden) {
+                    document.getElementById("foto-placeholder").textContent = inicialesDe(nombre);
+                }
             });
             })
             .catch(function (err) {

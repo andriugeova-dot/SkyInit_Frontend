@@ -4,31 +4,55 @@ import "../components/funciones/funciones.css";
 import "../components/funciones/panelUnificado.css";
 import { getTokenSSR, obtenerRolDesdeToken } from "../utils/auth";
 
+const REDIRECT_PANEL_NOTIF: Record<string, string> = {
+  Trabajador: "/trabajador?notificaciones=1",
+  Administrador: "/admin?notificaciones=1",
+  Constructora: "/constructora?notificaciones=1",
+  Agente: "/agente?notificaciones=1",
+  SuperAdmin: "/superadmin?notificaciones=1",
+};
+
 const rolActual = obtenerRolDesdeToken(getTokenSSR(Astro.cookies));
-if (rolActual === "Trabajador") {
-  return Astro.redirect("/trabajador?notificaciones=1");
+if (rolActual && REDIRECT_PANEL_NOTIF[rolActual]) {
+  return Astro.redirect(REDIRECT_PANEL_NOTIF[rolActual]);
 }
 ---
+
 <Layout>
   <section class="fn pl-page" style="max-width:1240px">
     <header class="pl-hero">
       <div class="pl-hero-info">
         <div class="pl-hero-tags">
-          <span class="pl-hero-tag"><i class="bi bi-bell-fill" aria-hidden="true"></i> Centro de avisos</span>
+          <span class="pl-hero-tag">
+            <i class="bi bi-bell-fill" aria-hidden="true"></i> Centro de avisos
+          </span>
         </div>
         <h1>Notificaciones</h1>
         <p id="notifResumen">Cargando…</p>
       </div>
       <div class="pl-hero-acc">
-        <button class="pl-hero-btn pl-hero-btn--sec" id="btnPermiso" type="button" hidden><i class="bi bi-bell" aria-hidden="true"></i> Activar avisos del navegador</button>
-        <button class="pl-hero-btn" id="btnLeerTodas" type="button"><i class="bi bi-check2-all" aria-hidden="true"></i> Marcar todas como leídas</button>
+        <button
+          class="pl-hero-btn pl-hero-btn--sec"
+          id="btnPermiso"
+          type="button"
+          hidden
+        >
+          <i class="bi bi-bell" aria-hidden="true"></i> Activar avisos del
+          navegador
+        </button>
+        <button class="pl-hero-btn" id="btnLeerTodas" type="button">
+          <i class="bi bi-check2-all" aria-hidden="true"></i> Marcar todas como
+          leídas
+        </button>
       </div>
     </header>
 
     <section class="pl-card">
       <div class="pl-card-head">
         <div class="pl-card-titulo">
-          <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-inbox-fill" aria-hidden="true"></i></div>
+          <div class="pl-card-ico pl-card-ico--acc">
+            <i class="bi bi-inbox-fill" aria-hidden="true"></i>
+          </div>
           <div>
             <h2>Bandeja de notificaciones</h2>
             <small>Historial completo de avisos y alertas de tu cuenta.</small>
@@ -41,50 +65,97 @@ if (rolActual === "Trabajador") {
 </Layout>
 
 <style is:global>
-  .notif { background:#fff; border:1px solid var(--pl-linea, #e2ddd0); border-radius:12px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; }
-  .notif--nueva { border-left:4px solid var(--pl-acc-osc, #c8ad72); background:var(--pl-acc-suave, #fffdf6); }
-  .notif i { font-size:1.2rem; color:var(--pl-acc-osc, #2f5d46); margin-top:2px; }
-  .notif div { flex:1; min-width:0; }
-  .notif p { margin:2px 0; overflow-wrap:anywhere; }
+  .notif {
+    background: #fff;
+    border: 1px solid var(--pl-linea, #e2ddd0);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .notif--nueva {
+    border-left: 4px solid var(--pl-acc-osc, #c8ad72);
+    background: var(--pl-acc-suave, #fffdf6);
+  }
+  .notif i {
+    font-size: 1.2rem;
+    color: var(--pl-acc-osc, #2f5d46);
+    margin-top: 2px;
+  }
+  .notif div {
+    flex: 1;
+    min-width: 0;
+  }
+  .notif p {
+    margin: 2px 0;
+    overflow-wrap: anywhere;
+  }
 </style>
 
 <script>
   import { api, esc, fechaHora, aviso } from "../components/funciones/comun";
-  import { enlaceNotificacion, iconoNotificacion } from "../components/funciones/avisos";
-  const rol = document.querySelector<HTMLElement>(".sidebar")?.dataset.rol ?? "Usuario";
+  import {
+    enlaceNotificacion,
+    iconoNotificacion,
+  } from "../components/funciones/avisos";
+  const rol =
+    document.querySelector<HTMLElement>(".sidebar")?.dataset.rol ?? "Usuario";
   const lista = document.getElementById("notifLista")!;
   const resumen = document.getElementById("notifResumen")!;
 
   async function cargar() {
     try {
       const d = await api("/notificaciones");
-      resumen.textContent = d.noLeidas ? `${d.noLeidas} sin leer` : "Estás al día";
+      resumen.textContent = d.noLeidas
+        ? `${d.noLeidas} sin leer`
+        : "Estás al día";
       if (!d.notificaciones.length) {
         lista.innerHTML = `<div class="fn-vacio"><i class="bi bi-bell"></i>Aún no tienes notificaciones. Aquí verás visitas, tareas y seguimiento.</div>`;
         return;
       }
-      lista.innerHTML = d.notificaciones.map((n: any) => `
+      lista.innerHTML = d.notificaciones
+        .map(
+          (n: any) => `
         <article class="notif ${n.leida ? "" : "notif--nueva"}">
           <i class="bi ${iconoNotificacion(n.tipoNotificacion)}" aria-hidden="true"></i>
           <div><strong>${esc(n.titulo)}</strong><p>${esc(n.mensaje)}</p><small class="fn-muted">${esc(fechaHora(n.fechaCreacion))}</small>
             ${enlaceNotificacion(n.tipoNotificacion, rol) !== "/notificaciones" ? `<br><a href="${esc(enlaceNotificacion(n.tipoNotificacion, rol))}" data-ir="${Number(n.notificacionID)}">Ver detalle <i class="bi bi-arrow-right" aria-hidden="true"></i></a>` : ""}</div>
           ${n.leida ? "" : `<button class="fn-btn fn-btn--sec fn-btn--mini" data-leer="${Number(n.notificacionID)}" type="button">Leída</button>`}
-        </article>`).join("");
-    } catch (e) { resumen.textContent = (e as Error).message; }
+        </article>`,
+        )
+        .join("");
+    } catch (e) {
+      resumen.textContent = (e as Error).message;
+    }
   }
   lista.addEventListener("click", async (ev) => {
-    const id = (ev.target as HTMLElement).closest<HTMLElement>("[data-leer]")?.dataset.leer;
+    const id = (ev.target as HTMLElement).closest<HTMLElement>("[data-leer]")
+      ?.dataset.leer;
     if (!id) return;
-    try { await api(`/notificaciones/${id}/leida`, "PATCH"); cargar(); } catch (e) { aviso((e as Error).message, "error"); }
+    try {
+      await api(`/notificaciones/${id}/leida`, "PATCH");
+      cargar();
+    } catch (e) {
+      aviso((e as Error).message, "error");
+    }
   });
-  document.getElementById("btnLeerTodas")!.addEventListener("click", async () => {
-    try { await api("/notificaciones/leer-todas", "POST"); aviso("Notificaciones marcadas como leídas"); cargar(); }
-    catch (e) { aviso((e as Error).message, "error"); }
-  });
+  document
+    .getElementById("btnLeerTodas")!
+    .addEventListener("click", async () => {
+      try {
+        await api("/notificaciones/leer-todas", "POST");
+        aviso("Notificaciones marcadas como leídas");
+        cargar();
+      } catch (e) {
+        aviso((e as Error).message, "error");
+      }
+    });
   // Abrir el detalle marca la notificacion como leida
   lista.addEventListener("click", (ev) => {
     const ir = (ev.target as HTMLElement).closest<HTMLElement>("[data-ir]");
-    if (ir) api(`/notificaciones/${ir.dataset.ir}/leida`, "PATCH").catch(() => {});
+    if (ir)
+      api(`/notificaciones/${ir.dataset.ir}/leida`, "PATCH").catch(() => {});
   });
   // La lista se refresca sola cuando llega una notificacion nueva
   document.addEventListener("avisos:actualizados", () => cargar());
@@ -95,7 +166,12 @@ if (rolActual === "Trabajador") {
     btnPermiso.addEventListener("click", async () => {
       const r = await Notification.requestPermission();
       btnPermiso.hidden = true;
-      aviso(r === "granted" ? "Avisos del navegador activados" : "No se activaron los avisos del navegador", r === "granted" ? "ok" : "error");
+      aviso(
+        r === "granted"
+          ? "Avisos del navegador activados"
+          : "No se activaron los avisos del navegador",
+        r === "granted" ? "ok" : "error",
+      );
     });
   }
   cargar();

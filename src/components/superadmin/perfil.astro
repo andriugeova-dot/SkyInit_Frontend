@@ -1,6 +1,7 @@
 ---
 import "../funciones/funciones.css";
 import "../funciones/panelUnificado.css";
+import NotifModalPanel from "../funciones/NotifModalPanel.astro";
 import { BACKEND_URL } from "../../utils/config";
 import { COOKIE_NAME, getTokenSSR } from "../../utils/auth";
 
@@ -32,7 +33,9 @@ if (token) {
                 rol: u.rol ?? "SuperAdmin",
             };
         }
-    } catch { /* defaults */ }
+    } catch {
+        /* defaults */
+    }
 }
 
 function obtenerIniciales(nombre: string): string {
@@ -52,7 +55,9 @@ const fotoSrc = urlImagen(usuario.fotoPerfil);
 
 const fechaFormateada = usuario.fechaRegistro
     ? new Date(usuario.fechaRegistro).toLocaleDateString("es-CO", {
-        day: "numeric", month: "long", year: "numeric",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
       })
     : "";
 ---
@@ -61,530 +66,450 @@ const fechaFormateada = usuario.fechaRegistro
     <header class="pl-hero">
         <div class="pl-hero-info">
             <div class="pl-hero-tags">
-                <span class="pl-hero-tag"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> {usuario.rol}</span>
+                <span class="pl-hero-tag">
+                    <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>{" "}
+                    {usuario.rol}
+                </span>
             </div>
-            <h1>Mi Perfil</h1>
-            <p>Gestiona tu información personal, foto y configuración de seguridad.</p>
+            <h1>Mi perfil</h1>
+            <p>
+                Gestiona tu información personal, foto y configuración de
+                seguridad.
+            </p>
         </div>
         <div class="pl-hero-acc">
-            <a class="pl-hero-btn pl-hero-btn--sec" href="/superadmin"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al panel</a>
+            <a class="pl-hero-btn pl-hero-btn--sec" href="/superadmin">
+                <i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al
+                panel
+            </a>
+            <NotifModalPanel />
         </div>
     </header>
 
-    <div class="pl-perfil-grid">
-        <div class="avatar-card">
-            <div class="avatar-grande" id="avatarPreview">
-                {fotoSrc
-                    ? <img src={fotoSrc} alt="" id="avatarImg" />
-                    : <span id="avatarIniciales">{obtenerIniciales(usuario.nombre)}</span>
-                }
+    <section class="pl-card pl-perfil-banner" aria-label="Resumen de cuenta">
+        <div class="pl-perfil-banner-top">
+            <div class="pl-perfil-banner-id">
+                <div class="pl-perfil-avatar avatar-grande" id="avatarPreview">
+                    {fotoSrc
+                        ? <img src={fotoSrc} alt="" id="avatarImg" />
+                        : <span id="avatarIniciales">{obtenerIniciales(usuario.nombre)}</span>
+                    }
+                </div>
+                <div class="pl-perfil-banner-meta">
+                    <div class="pl-perfil-banner-name">
+                        <strong class="avatar-nombre">{usuario.nombre || "SuperAdmin"}</strong>
+                        <span class="fn-chip fn-chip--prog avatar-rol">{usuario.rol}</span>
+                    </div>
+                    {fechaFormateada
+                        ? <small class="fn-muted avatar-fecha">Miembro desde {fechaFormateada}</small>
+                        : <small class="fn-muted">Administración global de la plataforma</small>
+                    }
+                </div>
             </div>
-            <h2 class="avatar-nombre">{usuario.nombre || "SuperAdmin"}</h2>
-            <span class="avatar-rol">
-                <i class="bi bi-shield-fill-check"></i> {usuario.rol}
-            </span>
-            {fechaFormateada && (
-                <p class="avatar-fecha">Miembro desde {fechaFormateada}</p>
-            )}
 
-            <div class="foto-seccion">
-                <label class="btn-elegir-foto" for="inputFoto">
-                    <i class="bi bi-camera-fill"></i> Cambiar foto
-                </label>
-                <input type="file" id="inputFoto" accept="image/jpeg,image/png,image/webp" hidden />
-                <button type="button" id="btnSubirFoto" class="btn-subir-foto" disabled>
-                    <i class="bi bi-upload"></i> Subir
-                </button>
-                <p class="foto-hint">JPG, PNG o WebP · máx. 5 MB</p>
+            <div class="pl-perfil-banner-acc">
+                <div class="pl-perfil-banner-btns">
+                    <label class="pl-hero-btn pl-hero-btn--sec pl-btn-compact" for="inputFoto">
+                        <i class="bi bi-camera" aria-hidden="true"></i> Cambiar foto
+                    </label>
+                    <input type="file" id="inputFoto" accept="image/jpeg,image/png,image/webp" hidden />
+                    <button type="button" id="btnSubirFoto" class="pl-hero-btn pl-btn-compact" disabled>
+                        <i class="bi bi-upload" aria-hidden="true"></i> Subir
+                    </button>
+                </div>
+                <small class="fn-muted">JPG, PNG o WebP · máx. 5 MB</small>
                 <div id="alertaFoto" class="alerta" style="display:none;"></div>
             </div>
         </div>
 
-        <div class="form-card">
-            <h3 class="form-titulo">Información personal</h3>
+        <div class="pl-perfil-meta-strip">
+            <div class="pl-perfil-meta-item">
+                <span>Rol de acceso</span>
+                <strong>{usuario.rol}</strong>
+            </div>
+            <div class="pl-perfil-meta-item">
+                <span>Correo electrónico</span>
+                <strong>{usuario.correo || "Sin correo"}</strong>
+            </div>
+            <div class="pl-perfil-meta-item">
+                <span>Teléfono de contacto</span>
+                <strong id="saTelVista" style="font-variant-numeric:tabular-nums">{usuario.telefono || "Sin teléfono"}</strong>
+            </div>
+        </div>
+    </section>
 
-            <div id="alertaPerfil" class="alerta" style="display:none;"></div>
+    <form id="formPerfil" class="pl-perfil-cols">
+        <section class="pl-card pl-perfil-card">
+            <div class="pl-card-head">
+                <div class="pl-card-titulo">
+                    <div class="pl-card-ico"><i class="bi bi-person-lines-fill" aria-hidden="true"></i></div>
+                    <div>
+                        <h2>Información personal</h2>
+                        <small>Actualiza tu nombre visible y teléfono de contacto</small>
+                    </div>
+                </div>
+            </div>
 
-            <form id="formPerfil" class="form-perfil">
-                <div class="campo-grupo">
-                    <label for="perfilNombre">Nombre completo</label>
+            <div class="fn-form pl-perfil-form">
+                <div id="alertaPerfil" class="alerta" style="display:none;"></div>
+
+                <label for="perfilNombre">Nombre completo
                     <input
                         id="perfilNombre"
                         type="text"
-                        class="campo-input"
                         value={usuario.nombre}
                         maxlength="100"
                         placeholder="Tu nombre completo"
                         required
                     />
+                </label>
+
+                <div class="fn-fila">
+                    <label for="perfilCorreo">Correo electrónico
+                        <input
+                            id="perfilCorreo"
+                            type="email"
+                            value={usuario.correo}
+                            disabled
+                            title="El correo no se puede modificar"
+                        />
+                        <small class="fn-muted" style="font-weight:400"><i class="bi bi-lock-fill" aria-hidden="true"></i> El correo no puede modificarse</small>
+                    </label>
+                    <label for="perfilTelefono">Teléfono
+                        <input
+                            id="perfilTelefono"
+                            type="tel"
+                            value={usuario.telefono}
+                            maxlength="20"
+                            placeholder="Ej: 3001234567"
+                        />
+                    </label>
                 </div>
 
-                <div class="campo-grupo">
-                    <label for="perfilCorreo">Correo electrónico</label>
-                    <input
-                        id="perfilCorreo"
-                        type="email"
-                        class="campo-input campo-deshabilitado"
-                        value={usuario.correo}
-                        disabled
-                        title="El correo no se puede modificar"
-                    />
-                    <span class="campo-hint"><i class="bi bi-lock-fill"></i> El correo no puede modificarse.</span>
-                </div>
-
-                <div class="campo-grupo">
-                    <label for="perfilTelefono">Teléfono</label>
-                    <input
-                        id="perfilTelefono"
-                        type="tel"
-                        class="campo-input"
-                        value={usuario.telefono}
-                        maxlength="20"
-                        placeholder="Ej: 3001234567"
-                    />
-                </div>
-
-                <div class="campo-grupo">
-                    <label for="perfilRol">Rol</label>
+                <label for="perfilRol">Rol
                     <input
                         id="perfilRol"
                         type="text"
-                        class="campo-input campo-deshabilitado"
                         value={usuario.rol}
                         disabled
                         title="El rol no se puede modificar"
                     />
-                    <span class="campo-hint"><i class="bi bi-lock-fill"></i> El rol no puede modificarse.</span>
-                </div>
+                    <small class="fn-muted" style="font-weight:400"><i class="bi bi-lock-fill" aria-hidden="true"></i> El rol no puede modificarse</small>
+                </label>
+            </div>
+        </section>
 
-                <div class="form-divider"></div>
-                <h3 class="form-titulo">Cambiar contraseña</h3>
-                <p class="form-subtitulo">Deja en blanco si no deseas cambiar tu contraseña.</p>
-
-                <div class="campo-grupo">
-                    <label for="perfilPasswordActual">Contraseña actual</label>
-                    <div class="campo-password">
-                        <input id="perfilPasswordActual" type="password" class="campo-input" placeholder="••••••••" autocomplete="current-password" />
-                        <button type="button" class="btn-ver" data-target="perfilPasswordActual">
-                            <i class="bi bi-eye"></i>
-                        </button>
+        <section class="pl-card pl-perfil-card">
+            <div class="pl-card-head">
+                <div class="pl-card-titulo">
+                    <div class="pl-card-ico pl-card-ico--acc"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+                    <div>
+                        <h2>Cambiar contraseña</h2>
+                        <small>Deja en blanco si no deseas cambiar tu contraseña.</small>
                     </div>
                 </div>
+            </div>
 
-                <div class="campo-grupo">
-                    <label for="perfilPasswordNuevo">Nueva contraseña</label>
+            <div class="fn-form pl-perfil-form">
+                <label for="perfilPasswordActual">Contraseña actual
                     <div class="campo-password">
-                        <input id="perfilPasswordNuevo" type="password" class="campo-input" placeholder="Mín. 8 chars, mayúsc., núm., símbolo" autocomplete="new-password" />
-                        <button type="button" class="btn-ver" data-target="perfilPasswordNuevo">
-                            <i class="bi bi-eye"></i>
+                        <input id="perfilPasswordActual" type="password" placeholder="••••••••" autocomplete="current-password" />
+                        <button type="button" class="btn-ver" data-target="perfilPasswordActual" aria-label="Mostrar contraseña actual">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
                         </button>
                     </div>
+                </label>
+
+                <div class="fn-fila">
+                    <label for="perfilPasswordNuevo">Nueva contraseña
+                        <div class="campo-password">
+                            <input id="perfilPasswordNuevo" type="password" placeholder="Mín. 8 caracteres" autocomplete="new-password" />
+                            <button type="button" class="btn-ver" data-target="perfilPasswordNuevo" aria-label="Mostrar nueva contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </label>
+
+                    <label for="perfilPasswordConfirmar">Confirmar contraseña
+                        <div class="campo-password">
+                            <input id="perfilPasswordConfirmar" type="password" placeholder="Repite la nueva contraseña" autocomplete="new-password" />
+                            <button type="button" class="btn-ver" data-target="perfilPasswordConfirmar" aria-label="Mostrar confirmación de contraseña">
+                                <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </label>
                 </div>
 
-                <div class="campo-grupo">
-                    <label for="perfilPasswordConfirmar">Confirmar nueva contraseña</label>
-                    <div class="campo-password">
-                        <input id="perfilPasswordConfirmar" type="password" class="campo-input" placeholder="Repite la nueva contraseña" autocomplete="new-password" />
-                        <button type="button" class="btn-ver" data-target="perfilPasswordConfirmar">
-                            <i class="bi bi-eye"></i>
-                        </button>
-                    </div>
-                </div>
+                <small class="fn-muted">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</small>
 
-                <div class="form-acciones">
-                    <button type="submit" id="btnGuardar" class="btn-guardar">
-                        <i class="bi bi-floppy-fill"></i> Guardar cambios
+                <div class="pl-perfil-form-foot">
+                    <button type="submit" id="btnGuardar" class="pl-hero-btn">
+                        <i class="bi bi-floppy" aria-hidden="true"></i> Guardar cambios
                     </button>
                 </div>
-            </form>
-        </div>
-    </div>
+            </div>
+        </section>
+    </form>
 </div>
 
 <style>
-.perfil-page { display: flex; flex-direction: column; gap: 1.5rem; }
-
-.page-titulo {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #1f2937;
-    margin: 0 0 4px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.page-titulo i { color: #10b981; }
-.page-desc { margin: 0; font-size: 0.85rem; color: #6b7280; }
-
-.perfil-layout {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 1.5rem;
-    align-items: start;
-}
-
-.avatar-card {
-    background: #fff;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 16px;
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    text-align: center;
-}
-
-.avatar-grande {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #1a2e3b, #0f4c6b);
-    border: 3px solid #e5e7eb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: #fff;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-.avatar-grande img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-}
-.avatar-nombre { font-size: 1rem; font-weight: 700; color: #1f2937; margin: 0; }
-.avatar-rol {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: #ecfdf5;
-    color: #10b981;
-    border: 1px solid #a7f3d0;
-    padding: 3px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-.avatar-fecha { font-size: 0.75rem; color: #9ca3af; margin: 0; }
-
-.foto-seccion {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    margin-top: 0.25rem;
-    padding-top: 0.75rem;
-    border-top: 1.5px solid #f3f4f6;
-}
-.btn-elegir-foto {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 16px;
-    border: 1.5px solid #d1d5db;
-    border-radius: 9px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #374151;
-    background: #fff;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-}
-.btn-elegir-foto:hover { border-color: #10b981; background: #f0fdf4; color: #10b981; }
-.btn-subir-foto {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 16px;
-    background: #1a2e3b;
-    color: #fff;
-    border: none;
-    border-radius: 9px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-    width: 100%;
-    justify-content: center;
-}
-.btn-subir-foto:hover:not(:disabled) { background: #0f4c6b; }
-.btn-subir-foto:disabled { opacity: 0.5; cursor: not-allowed; }
-.foto-hint { font-size: 0.7rem; color: #9ca3af; margin: 0; }
-
-.form-card {
-    background: #fff;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 16px;
-    padding: 2rem;
-}
-.form-titulo {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #1f2937;
-    margin: 0 0 1.25rem;
-}
-.form-subtitulo { font-size: 0.8rem; color: #9ca3af; margin: -0.75rem 0 1rem; }
-.form-divider {
-    border: none;
-    border-top: 1.5px solid #f3f4f6;
-    margin: 1.75rem 0 1.5rem;
-}
-
-.form-perfil { display: flex; flex-direction: column; gap: 1.1rem; }
-
-.campo-grupo { display: flex; flex-direction: column; gap: 5px; }
-.campo-grupo label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #374151;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-}
-.campo-input {
-    height: 42px;
-    padding: 0 14px;
-    border: 1.5px solid #d1d5db;
-    border-radius: 10px;
-    font-size: 0.88rem;
-    color: #1f2937;
-    background: #f9fafb;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s;
-    width: 100%;
-    box-sizing: border-box;
-}
-.campo-input:focus { border-color: #10b981; background: #fff; }
-.campo-deshabilitado { background: #f3f4f6; color: #9ca3af; cursor: not-allowed; }
-.campo-hint {
-    font-size: 0.73rem;
-    color: #9ca3af;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
-
 .campo-password { position: relative; }
-.campo-password .campo-input { padding-right: 42px; }
+.campo-password input { padding-right: 42px; }
 .btn-ver {
     position: absolute;
-    right: 12px;
+    right: 8px;
     top: 50%;
     transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
     background: transparent;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
-    color: #9ca3af;
-    font-size: 0.9rem;
+    color: var(--pl-muted, #625f73);
+    font-size: 0.95rem;
+    display: grid;
+    place-items: center;
     padding: 0;
-    line-height: 1;
-    transition: color 0.2s;
 }
-.btn-ver:hover { color: #6b7280; }
-
+.btn-ver:hover { color: var(--pl-ink, #252232); background: var(--pl-surface-subtle, #f1edf8); }
 .alerta {
-    padding: 12px 16px;
-    border-radius: 10px;
-    font-size: 0.85rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
     font-weight: 500;
-    margin-bottom: 0.5rem;
 }
-.alerta-ok    { background: #ecfdf5; color: #10b981; border: 1px solid #a7f3d0; }
-.alerta-error { background: #fef2f2; color: #ef4444; border: 1px solid #fca5a5; }
-
-.form-acciones { display: flex; justify-content: flex-end; margin-top: 0.5rem; }
-.btn-guardar {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #1a2e3b;
-    color: #fff;
-    border: none;
-    padding: 11px 24px;
-    border-radius: 11px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-.btn-guardar:hover { background: #0f4c6b; }
-.btn-guardar:disabled { opacity: 0.6; cursor: not-allowed; }
-
-@media (max-width: 768px) {
-    .perfil-layout { grid-template-columns: 1fr; }
-    .avatar-card { flex-direction: row; text-align: left; flex-wrap: wrap; }
-}
+.alerta-ok { background: #ebf9f2; color: #046c4e; border: 1px solid #a5e6c7; }
+.alerta-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
 </style>
 
 <script>
-const BACKEND_ORIGEN = "/backend";
+    const BACKEND_ORIGEN = "/backend";
 
-function urlPublica(path: string): string {
-    if (path.startsWith("http")) return path;
-    return `${BACKEND_ORIGEN}${path.startsWith("/") ? path : "/" + path}`;
-}
+    function urlPublica(path: string): string {
+        if (path.startsWith("http")) return path;
+        return `${BACKEND_ORIGEN}${path.startsWith("/") ? path : "/" + path}`;
+    }
 
-document.querySelectorAll(".btn-ver").forEach(btn => {
-    btn.addEventListener("click", () => {
-        const targetId = (btn as HTMLElement).dataset.target!;
-        const input = document.getElementById(targetId) as HTMLInputElement;
-        const icon = btn.querySelector("i")!;
-        if (input.type === "password") {
-            input.type = "text";
-            icon.className = "bi bi-eye-slash";
-        } else {
-            input.type = "password";
-            icon.className = "bi bi-eye";
+    document.querySelectorAll(".btn-ver").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const targetId = (btn as HTMLElement).dataset.target!;
+            const input = document.getElementById(targetId) as HTMLInputElement;
+            const icon = btn.querySelector("i")!;
+            if (input.type === "password") {
+                input.type = "text";
+                icon.className = "bi bi-eye-slash";
+            } else {
+                input.type = "password";
+                icon.className = "bi bi-eye";
+            }
+        });
+    });
+
+    document
+        .getElementById("formPerfil")
+        ?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById(
+                "btnGuardar",
+            ) as HTMLButtonElement;
+
+            const nombre = (
+                document.getElementById("perfilNombre") as HTMLInputElement
+            ).value.trim();
+            const telefono = (
+                document.getElementById("perfilTelefono") as HTMLInputElement
+            ).value.trim();
+            const passwordActual = (
+                document.getElementById(
+                    "perfilPasswordActual",
+                ) as HTMLInputElement
+            ).value;
+            const passwordNuevo = (
+                document.getElementById(
+                    "perfilPasswordNuevo",
+                ) as HTMLInputElement
+            ).value;
+            const passwordConfirmar = (
+                document.getElementById(
+                    "perfilPasswordConfirmar",
+                ) as HTMLInputElement
+            ).value;
+
+            if (!nombre) {
+                mostrarAlerta("El nombre es obligatorio.", "error");
+                return;
+            }
+
+            if (passwordNuevo && passwordNuevo !== passwordConfirmar) {
+                mostrarAlerta("Las contraseñas nuevas no coinciden.", "error");
+                return;
+            }
+
+            if (passwordNuevo && !passwordActual) {
+                mostrarAlerta(
+                    "Debes ingresar tu contraseña actual para cambiarla.",
+                    "error",
+                );
+                return;
+            }
+
+            const body: Record<string, string> = {
+                Nombre: nombre,
+                Telefono: telefono,
+            };
+            if (passwordActual && passwordNuevo) {
+                body.PasswordActual = passwordActual;
+                body.PasswordNuevo = passwordNuevo;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="bi bi-hourglass-split"></i> Guardando...`;
+
+            try {
+                const res = await fetch("/api/superadmin/perfil", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    credentials: "same-origin",
+                    body: JSON.stringify(body),
+                });
+                const data = await res.json();
+                if (res.ok && data.success !== false) {
+                    mostrarAlerta(
+                        data.message ?? "Perfil actualizado correctamente.",
+                        "ok",
+                    );
+                    document.querySelector(".avatar-nombre")!.textContent =
+                        nombre;
+                    const telVista = document.getElementById("saTelVista");
+                    if (telVista) telVista.textContent = telefono || "Sin teléfono";
+                    const iniciales =
+                        document.getElementById("avatarIniciales");
+                    if (iniciales) {
+                        const partes = nombre.split(/\s+/).filter(Boolean);
+                        iniciales.textContent =
+                            partes.length > 1
+                                ? (partes[0][0] + partes[1][0]).toUpperCase()
+                                : partes[0]?.slice(0, 2).toUpperCase() || "S";
+                    }
+                    (
+                        document.getElementById(
+                            "perfilPasswordActual",
+                        ) as HTMLInputElement
+                    ).value = "";
+                    (
+                        document.getElementById(
+                            "perfilPasswordNuevo",
+                        ) as HTMLInputElement
+                    ).value = "";
+                    (
+                        document.getElementById(
+                            "perfilPasswordConfirmar",
+                        ) as HTMLInputElement
+                    ).value = "";
+                } else {
+                    mostrarAlerta(data.error ?? "Error al guardar.", "error");
+                }
+            } catch {
+                mostrarAlerta("Error al conectar con el servidor.", "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="bi bi-floppy-fill"></i> Guardar cambios`;
+            }
+        });
+
+    function mostrarAlerta(msg: string, tipo: "ok" | "error") {
+        const alerta = document.getElementById("alertaPerfil")!;
+        alerta.textContent = msg;
+        alerta.className = `alerta alerta-${tipo}`;
+        alerta.style.display = "block";
+        setTimeout(() => {
+            alerta.style.display = "none";
+        }, 5000);
+    }
+
+    const inputFoto = document.getElementById("inputFoto") as HTMLInputElement;
+    const btnSubirFoto = document.getElementById(
+        "btnSubirFoto",
+    ) as HTMLButtonElement;
+    const alertaFoto = document.getElementById("alertaFoto") as HTMLDivElement;
+    const avatarPreview = document.getElementById(
+        "avatarPreview",
+    ) as HTMLElement;
+
+    function mostrarAlertaFoto(msg: string, tipo: "ok" | "error") {
+        alertaFoto.textContent = msg;
+        alertaFoto.className = `alerta alerta-${tipo}`;
+        alertaFoto.style.display = "block";
+        setTimeout(() => {
+            alertaFoto.style.display = "none";
+        }, 5000);
+    }
+
+    inputFoto?.addEventListener("change", () => {
+        const file = inputFoto.files?.[0];
+        btnSubirFoto.disabled = !file;
+        if (!file) return;
+
+        const objectUrl = URL.createObjectURL(file);
+        let img = avatarPreview.querySelector("img") as HTMLImageElement | null;
+        const iniciales = avatarPreview.querySelector("span");
+
+        if (!img) {
+            img = document.createElement("img");
+            img.id = "avatarImg";
+            img.alt = "";
+            avatarPreview.appendChild(img);
+        }
+        img.src = objectUrl;
+        img.style.display = "block";
+        if (iniciales) iniciales.style.display = "none";
+    });
+
+    btnSubirFoto?.addEventListener("click", async () => {
+        const file = inputFoto.files?.[0];
+        if (!file) return;
+
+        const fd = new FormData();
+        fd.append("foto", file);
+
+        btnSubirFoto.disabled = true;
+        btnSubirFoto.innerHTML = `<i class="bi bi-hourglass-split"></i> Subiendo...`;
+
+        try {
+            const res = await fetch("/api/superadmin/perfil/foto", {
+                method: "POST",
+                credentials: "same-origin",
+                body: fd,
+            });
+            const data = await res.json();
+
+            if (res.ok && data.success !== false) {
+                mostrarAlertaFoto(
+                    data.message ?? "Foto actualizada correctamente.",
+                    "ok",
+                );
+                const url = data.data?.url as string | undefined;
+                if (url) {
+                    const img = avatarPreview.querySelector(
+                        "img",
+                    ) as HTMLImageElement | null;
+                    if (img) img.src = urlPublica(url);
+                }
+                inputFoto.value = "";
+                btnSubirFoto.disabled = true;
+            } else {
+                mostrarAlertaFoto(
+                    data.error ?? "Error al subir la foto.",
+                    "error",
+                );
+                btnSubirFoto.disabled = false;
+            }
+        } catch {
+            mostrarAlertaFoto("Error al conectar con el servidor.", "error");
+            btnSubirFoto.disabled = false;
+        } finally {
+            btnSubirFoto.innerHTML = `<i class="bi bi-upload"></i> Subir`;
         }
     });
-});
-
-document.getElementById("formPerfil")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById("btnGuardar") as HTMLButtonElement;
-
-    const nombre = (document.getElementById("perfilNombre") as HTMLInputElement).value.trim();
-    const telefono = (document.getElementById("perfilTelefono") as HTMLInputElement).value.trim();
-    const passwordActual = (document.getElementById("perfilPasswordActual") as HTMLInputElement).value;
-    const passwordNuevo = (document.getElementById("perfilPasswordNuevo") as HTMLInputElement).value;
-    const passwordConfirmar = (document.getElementById("perfilPasswordConfirmar") as HTMLInputElement).value;
-
-    if (!nombre) {
-        mostrarAlerta("El nombre es obligatorio.", "error");
-        return;
-    }
-
-    if (passwordNuevo && passwordNuevo !== passwordConfirmar) {
-        mostrarAlerta("Las contraseñas nuevas no coinciden.", "error");
-        return;
-    }
-
-    if (passwordNuevo && !passwordActual) {
-        mostrarAlerta("Debes ingresar tu contraseña actual para cambiarla.", "error");
-        return;
-    }
-
-    const body: Record<string, string> = { Nombre: nombre, Telefono: telefono };
-    if (passwordActual && passwordNuevo) {
-        body.PasswordActual = passwordActual;
-        body.PasswordNuevo = passwordNuevo;
-    }
-
-    btn.disabled = true;
-    btn.innerHTML = `<i class="bi bi-hourglass-split"></i> Guardando...`;
-
-    try {
-        const res = await fetch("/api/superadmin/perfil", {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            credentials: "same-origin",
-            body: JSON.stringify(body),
-        });
-        const data = await res.json();
-        if (res.ok && data.success !== false) {
-            mostrarAlerta(data.message ?? "Perfil actualizado correctamente.", "ok");
-            document.querySelector(".avatar-nombre")!.textContent = nombre;
-            const iniciales = document.getElementById("avatarIniciales");
-            if (iniciales) {
-                const partes = nombre.split(/\s+/).filter(Boolean);
-                iniciales.textContent = partes.length > 1
-                    ? (partes[0][0] + partes[1][0]).toUpperCase()
-                    : (partes[0]?.slice(0, 2).toUpperCase() || "S");
-            }
-            (document.getElementById("perfilPasswordActual") as HTMLInputElement).value = "";
-            (document.getElementById("perfilPasswordNuevo") as HTMLInputElement).value = "";
-            (document.getElementById("perfilPasswordConfirmar") as HTMLInputElement).value = "";
-        } else {
-            mostrarAlerta(data.error ?? "Error al guardar.", "error");
-        }
-    } catch {
-        mostrarAlerta("Error al conectar con el servidor.", "error");
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<i class="bi bi-floppy-fill"></i> Guardar cambios`;
-    }
-});
-
-function mostrarAlerta(msg: string, tipo: "ok" | "error") {
-    const alerta = document.getElementById("alertaPerfil")!;
-    alerta.textContent = msg;
-    alerta.className = `alerta alerta-${tipo}`;
-    alerta.style.display = "block";
-    setTimeout(() => { alerta.style.display = "none"; }, 5000);
-}
-
-const inputFoto = document.getElementById("inputFoto") as HTMLInputElement;
-const btnSubirFoto = document.getElementById("btnSubirFoto") as HTMLButtonElement;
-const alertaFoto = document.getElementById("alertaFoto") as HTMLDivElement;
-const avatarPreview = document.getElementById("avatarPreview") as HTMLElement;
-
-function mostrarAlertaFoto(msg: string, tipo: "ok" | "error") {
-    alertaFoto.textContent = msg;
-    alertaFoto.className = `alerta alerta-${tipo}`;
-    alertaFoto.style.display = "block";
-    setTimeout(() => { alertaFoto.style.display = "none"; }, 5000);
-}
-
-inputFoto?.addEventListener("change", () => {
-    const file = inputFoto.files?.[0];
-    btnSubirFoto.disabled = !file;
-    if (!file) return;
-
-    const objectUrl = URL.createObjectURL(file);
-    let img = avatarPreview.querySelector("img") as HTMLImageElement | null;
-    const iniciales = avatarPreview.querySelector("span");
-
-    if (!img) {
-        img = document.createElement("img");
-        img.id = "avatarImg";
-        img.alt = "";
-        avatarPreview.appendChild(img);
-    }
-    img.src = objectUrl;
-    img.style.display = "block";
-    if (iniciales) iniciales.style.display = "none";
-});
-
-btnSubirFoto?.addEventListener("click", async () => {
-    const file = inputFoto.files?.[0];
-    if (!file) return;
-
-    const fd = new FormData();
-    fd.append("foto", file);
-
-    btnSubirFoto.disabled = true;
-    btnSubirFoto.innerHTML = `<i class="bi bi-hourglass-split"></i> Subiendo...`;
-
-    try {
-        const res = await fetch("/api/superadmin/perfil/foto", {
-            method: "POST",
-            credentials: "same-origin",
-            body: fd,
-        });
-        const data = await res.json();
-
-        if (res.ok && data.success !== false) {
-            mostrarAlertaFoto(data.message ?? "Foto actualizada correctamente.", "ok");
-            const url = data.data?.url as string | undefined;
-            if (url) {
-                const img = avatarPreview.querySelector("img") as HTMLImageElement | null;
-                if (img) img.src = urlPublica(url);
-            }
-            inputFoto.value = "";
-            btnSubirFoto.disabled = true;
-        } else {
-            mostrarAlertaFoto(data.error ?? "Error al subir la foto.", "error");
-            btnSubirFoto.disabled = false;
-        }
-    } catch {
-        mostrarAlertaFoto("Error al conectar con el servidor.", "error");
-        btnSubirFoto.disabled = false;
-    } finally {
-        btnSubirFoto.innerHTML = `<i class="bi bi-upload"></i> Subir`;
-    }
-});
 </script>
