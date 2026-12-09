@@ -2,6 +2,7 @@
 import { BACKEND_URL } from "../../utils/config";
 import { isAuthenticatedSSR, getTokenSSR, COOKIE_NAME, obtenerRolDesdeToken } from "../../utils/auth";
 import "bootstrap-icons/font/bootstrap-icons.min.css";
+import "../../styles/responsive-base.css";
 import "./menu.css";
 
 interface Props {
@@ -57,7 +58,7 @@ const iniciales = nombre
 <div class="topbar">
   <a href="/" class="logo" aria-label="SkyInit Inicio">SkyInit</a>
 
-  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="bi bi-list" aria-hidden="true"></i></button>
 
   <nav id="menu">
     <a href="/" class={activa("/")} aria-current={activa("/") ? "page" : undefined}>Inicio</a>
@@ -96,7 +97,7 @@ const iniciales = nombre
 <div class="topbar">
   <a href="/" class="logo" aria-label="SkyInit Inicio">SkyInit</a>
 
-  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i class="bi bi-list" aria-hidden="true"></i></button>
 
   <nav id="menu">
     <a href="/" class={activa("/")} aria-current={activa("/") ? "page" : undefined}>Inicio</a>
@@ -152,10 +153,59 @@ const iniciales = nombre
   syncTopbarScroll();
   window.addEventListener("scroll", syncTopbarScroll, { passive: true });
 
-  // Toggle menú móvil
-  document.getElementById("menuToggle")?.addEventListener("click", () => {
-    document.getElementById("menu")?.classList.toggle("active");
-  });
+  // Toggle menú móvil/tablet
+  const menuToggleBtn = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("menu");
+  const syncMenuIcon = (abierto: boolean) => {
+    menuToggleBtn?.setAttribute("aria-expanded", abierto ? "true" : "false");
+    menuToggleBtn?.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    const icon = menuToggleBtn?.querySelector("i");
+    if (icon) {
+      icon.classList.toggle("bi-list", !abierto);
+      icon.classList.toggle("bi-x-lg", abierto);
+    }
+  };
+  const closeNavMenu = () => {
+    if (!navMenu) return;
+    navMenu.classList.remove("active");
+    syncMenuIcon(false);
+  };
+
+  if (menuToggleBtn && !menuToggleBtn.dataset.navInit) {
+    menuToggleBtn.dataset.navInit = "true";
+    menuToggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!navMenu) return;
+      const abierto = navMenu.classList.toggle("active");
+      syncMenuIcon(abierto);
+    });
+
+    navMenu?.querySelectorAll("a").forEach((enlace) => {
+      enlace.addEventListener("click", () => {
+        closeNavMenu();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      const target = e.target as Node | null;
+      if (navMenu?.classList.contains("active") && topbarEl && target && !topbarEl.contains(target)) {
+        closeNavMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navMenu?.classList.contains("active")) {
+        closeNavMenu();
+        menuToggleBtn.focus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1024 && navMenu?.classList.contains("active")) {
+        closeNavMenu();
+      }
+    });
+  }
 
   // Toggle menú usuario
   document.getElementById("btnUserMenu")?.addEventListener("click", (e) => {

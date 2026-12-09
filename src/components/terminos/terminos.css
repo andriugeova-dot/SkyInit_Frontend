@@ -4,6 +4,7 @@
 
 .auth-page {
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
   color: #fff;
@@ -240,18 +241,6 @@
   color: rgba(209, 213, 219, 0.7);
 }
 
-@media (max-width: 480px) {
-  .auth-header {
-    padding: 1rem;
-  }
-  .brand h1 {
-    font-size: 1.6rem;
-  }
-  .field-row {
-    grid-template-columns: 1fr;
-  }
-}
-
 @keyframes slideInFromRight {
   from {
     opacity: 0;
@@ -405,4 +394,43 @@
 
 .error-inline {
   color: #c62828;
+}
+
+@media (max-width: 640px) {
+  .auth-header {
+    padding: 1rem;
+  }
+  .brand h1 {
+    font-size: 1.65rem;
+  }
+  .auth-main {
+    padding: 0.75rem;
+  }
+  .glass-card {
+    padding: 1.35rem 1.1rem;
+  }
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .step-line {
+    width: 20px;
+  }
+  .contenido {
+    max-height: 42dvh;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+  .acciones {
+    flex-direction: column-reverse;
+  }
+  .btn-secondary,
+  .btn-brand {
+    width: 100%;
+    min-height: 46px;
+    flex: none;
+  }
 }

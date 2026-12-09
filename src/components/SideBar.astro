@@ -249,7 +249,40 @@ const configuraciones: Record<
 const cfg = configuraciones[rol] ?? configuraciones["Usuario"];
 ---
 
-<aside class={`sidebar ${cfg.clase}`} data-rol={rol}>
+<div class={`panel-mobile-bar ${cfg.clase}`} data-rol={rol}>
+    <button
+        type="button"
+        class="panel-mobile-toggle"
+        id="sidebarMobileToggle"
+        aria-label="Abrir menú del panel"
+        aria-controls="panelSidebar"
+        aria-expanded="false"
+    >
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <div class="panel-mobile-brand">
+        <span class="panel-mobile-mark">SI</span>
+        <div class="panel-mobile-titles">
+            <strong>SkyInit</strong>
+            <span>{cfg.nombre}</span>
+        </div>
+    </div>
+
+    <a href={cfg.rutas.perfil} class="panel-mobile-avatar" aria-label="Mi perfil" title="Mi perfil">
+        {
+            foto ? (
+                <img src={foto} alt="" class="avatar-img" />
+            ) : (
+                <span>{cfg.iniciales}</span>
+            )
+        }
+    </a>
+</div>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<aside class={`sidebar ${cfg.clase}`} data-rol={rol} id="panelSidebar">
     <!-- LOGO -->
     <div class="logo">
         <div class="logo-marca">
@@ -259,6 +292,25 @@ const cfg = configuraciones[rol] ?? configuraciones["Usuario"];
             <span>SKYINIT</span>
             <strong>Inmobiliaria</strong>
         </div>
+        <button
+            type="button"
+            class="sidebar-tablet-toggle"
+            id="sidebarTabletToggle"
+            aria-label="Expandir o contraer menú lateral"
+            aria-controls="panelSidebar"
+            aria-expanded="false"
+            title="Expandir o contraer menú"
+        >
+            <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+        </button>
+        <button
+            type="button"
+            class="sidebar-mobile-close"
+            id="sidebarMobileClose"
+            aria-label="Cerrar menú"
+        >
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
     </div>
 
     <!-- NAV -->
@@ -266,6 +318,7 @@ const cfg = configuraciones[rol] ?? configuraciones["Usuario"];
         {cfg.items.map(item => (
             <a
                 href={item.href}
+                title={item.label}
                 class:list={{
                     "nav-item": true,
                     activo: estaActivo(item.href),
@@ -304,6 +357,96 @@ const cfg = configuraciones[rol] ?? configuraciones["Usuario"];
 </aside>
 
 <script>
+const sidebarEl = document.getElementById("panelSidebar");
+const backdropEl = document.getElementById("sidebarBackdrop");
+const mobileToggleBtn = document.getElementById("sidebarMobileToggle");
+const mobileCloseBtn = document.getElementById("sidebarMobileClose");
+const tabletToggleBtn = document.getElementById("sidebarTabletToggle");
+
+const esMovil = () => window.matchMedia("(max-width: 640px)").matches;
+const esTablet = () => window.matchMedia("(min-width: 641px) and (max-width: 1024px)").matches;
+
+function syncBackdrop() {
+    if (!backdropEl || !sidebarEl) return;
+    const activo = sidebarEl.classList.contains("is-open") || sidebarEl.classList.contains("is-tablet-expanded");
+    backdropEl.hidden = !activo;
+}
+
+function cerrarDrawerMovil() {
+    if (!sidebarEl) return;
+    sidebarEl.classList.remove("is-open");
+    document.body.classList.remove("sidebar-lock");
+    mobileToggleBtn?.setAttribute("aria-expanded", "false");
+    syncBackdrop();
+}
+
+function abrirDrawerMovil() {
+    if (!sidebarEl) return;
+    sidebarEl.classList.add("is-open");
+    document.body.classList.add("sidebar-lock");
+    mobileToggleBtn?.setAttribute("aria-expanded", "true");
+    syncBackdrop();
+}
+
+function cerrarTabletExpandida() {
+    if (!sidebarEl) return;
+    sidebarEl.classList.remove("is-tablet-expanded");
+    tabletToggleBtn?.setAttribute("aria-expanded", "false");
+    syncBackdrop();
+}
+
+mobileToggleBtn?.addEventListener("click", () => {
+    if (sidebarEl?.classList.contains("is-open")) {
+        cerrarDrawerMovil();
+    } else {
+        abrirDrawerMovil();
+    }
+});
+
+mobileCloseBtn?.addEventListener("click", () => {
+    cerrarDrawerMovil();
+    mobileToggleBtn?.focus();
+});
+
+tabletToggleBtn?.addEventListener("click", () => {
+    if (!sidebarEl || !esTablet()) return;
+    const expandida = sidebarEl.classList.toggle("is-tablet-expanded");
+    tabletToggleBtn.setAttribute("aria-expanded", expandida ? "true" : "false");
+    syncBackdrop();
+});
+
+backdropEl?.addEventListener("click", () => {
+    cerrarDrawerMovil();
+    cerrarTabletExpandida();
+});
+
+sidebarEl?.querySelectorAll(".nav-item").forEach((enlace) => {
+    enlace.addEventListener("click", () => {
+        if (esMovil()) cerrarDrawerMovil();
+        if (esTablet()) cerrarTabletExpandida();
+    });
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (sidebarEl?.classList.contains("is-open")) {
+        cerrarDrawerMovil();
+        mobileToggleBtn?.focus();
+    } else if (sidebarEl?.classList.contains("is-tablet-expanded")) {
+        cerrarTabletExpandida();
+        tabletToggleBtn?.focus();
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (!esMovil() && sidebarEl?.classList.contains("is-open")) {
+        cerrarDrawerMovil();
+    }
+    if (!esTablet() && sidebarEl?.classList.contains("is-tablet-expanded")) {
+        cerrarTabletExpandida();
+    }
+});
+
 document.getElementById("btnLogout")?.addEventListener("click", async () => {
     try {
         await fetch("/api/logout", {
@@ -327,6 +470,9 @@ iniciarAvisos(document.querySelector<HTMLElement>(".sidebar")?.dataset.rol ?? "U
 .sidebar .navegacion .nav-item { height: 44px; flex-shrink: 0; }
 .sidebar .sidebar-footer { flex-shrink: 0; }
 #avisosPila { position: fixed; top: 18px; right: 18px; z-index: 4000; display: grid; gap: 10px; width: min(360px, calc(100vw - 36px)); }
+@media (max-width: 640px) {
+    #avisosPila { top: 66px; right: 12px; left: 12px; width: auto; }
+}
 .aviso-emergente { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 14px 14px 14px 16px; border-radius: 14px;
     background: #fff; color: #1f2937; text-decoration: none; border: 1px solid #e5e7eb; border-left: 4px solid #c8ad72;
     box-shadow: 0 14px 40px rgba(15, 23, 42, .22); animation: avisoEntra .25s ease-out; }

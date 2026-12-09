@@ -67,9 +67,24 @@ header.header--solo-nav {
 }
 
 .topbar nav {
-  display: flex !important;
-  align-items: center !important;
-  gap: 20px !important;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .topbar {
+    padding: 12px 20px !important;
+  }
+
+  .topbar nav {
+    gap: 10px !important;
+  }
+
+  .topbar nav > a {
+    padding: 6px 8px !important;
+    font-size: 14px !important;
+  }
 }
 
 .topbar nav > a {
@@ -793,9 +808,15 @@ header#header .hero-sub {
   transform: translateY(-1px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .search-box-directorio {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .search-field-wrap:first-child,
+  .btn-buscar-dir {
+    grid-column: 1 / -1;
+    width: 100%;
   }
 
   .directorio-toolbar {
@@ -1019,11 +1040,102 @@ header#header .hero-sub {
 }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .topbar {
     padding: 12px 18px !important;
   }
 
+  .topbar .menu-toggle {
+    display: inline-flex !important;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .topbar nav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 12px !important;
+    width: min(320px, calc(100vw - 24px)) !important;
+    max-height: calc(100dvh - 80px) !important;
+    overflow-y: auto !important;
+    background: #1b5e20 !important;
+    border: 1px solid rgba(165, 214, 167, 0.28) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 42px rgba(10, 38, 16, 0.36) !important;
+    padding: 12px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    z-index: 1100 !important;
+  }
+
+  .topbar nav.active {
+    display: flex !important;
+  }
+
+  .topbar nav > a {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 10px 14px !important;
+    border-radius: 9px !important;
+    width: 100% !important;
+  }
+
+  .topbar nav > a.btn-registrar {
+    justify-content: center !important;
+    margin-top: 6px !important;
+  }
+
+  .topbar nav > a.nav-campana {
+    width: 100% !important;
+    height: 44px !important;
+    border-radius: 9px !important;
+    justify-content: flex-start !important;
+    padding: 0 14px !important;
+    gap: 10px !important;
+  }
+
+  .topbar nav > a.nav-campana::after {
+    content: "Notificaciones";
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .topbar nav > a.nav-campana .nav-campana-n {
+    position: static;
+    margin-left: auto;
+  }
+
+  .topbar nav .user-profile {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .topbar nav .user-menu {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 900px) {
   .hero-search-bar {
     grid-template-columns: 1fr 1fr;
   }
@@ -1038,6 +1150,13 @@ header#header .hero-sub {
 }
 
 @media (max-width: 640px) {
+  header#header:not(.header--solo-nav) {
+    height: auto;
+    min-height: 360px;
+    max-height: none;
+    padding-bottom: 36px;
+  }
+
   header#header.hero-home-full {
     height: auto;
     min-height: 620px;
@@ -1045,8 +1164,31 @@ header#header .hero-sub {
     padding-bottom: 28px;
   }
 
+  header#header .hero-inner {
+    padding: 80px 16px 24px;
+  }
+
   .hero-search-bar {
     grid-template-columns: 1fr;
+  }
+
+  .hero-search-field input,
+  .hero-search-field select {
+    font-size: 16px;
+  }
+
+  .hero-search-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .hero-quick-links {
+    gap: 8px;
+  }
+
+  .hero-quick-pill {
+    font-size: 0.8rem;
+    padding: 7px 12px;
   }
 
   .hero-trust-strip {
@@ -1054,8 +1196,115 @@ header#header .hero-sub {
     gap: 8px;
   }
 
+  .search-container {
+    margin-top: -22px !important;
+    padding: 0 14px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+
+  .search-box input,
+  .search-box select {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  .search-box button[type="submit"],
+  .search-box button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .search-box-directorio {
+    grid-template-columns: 1fr !important;
+  }
+
+  .search-field-wrap input,
+  .search-box-directorio select {
+    font-size: 16px;
+  }
+
+  .contacto-adicional {
+    padding: 44px 14px;
+  }
+
   .contacto-box {
-    padding: 26px 22px;
+    padding: 24px 18px;
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .contacto-accion {
+    width: 100%;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .contacto-accion a {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .det-banner {
+    padding: 20px 52px 18px 16px;
+    gap: 12px;
+  }
+
+  .det-banner-main {
+    flex-basis: 100%;
+  }
+
+  .det-banner-precio {
+    width: 100%;
+    align-items: flex-start;
+    padding: 10px 14px;
+  }
+
+  .det-body-inner {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .modal-banner-verde {
+    padding: 20px 16px 18px;
+  }
+
+  .modal-banner-verde .modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-right: 36px !important;
+  }
+
+  .modal-entidad .modal-body {
+    padding: 16px !important;
+  }
+
+  .modal-entidad-footer {
+    flex-direction: column;
+  }
+
+  .btn-ver-perfil-inmob {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .modal-prop-banner {
+    padding: 20px 50px 18px 16px;
+  }
+
+  .modal-prop-body {
+    padding: 16px 16px 22px;
+    max-height: calc(90dvh - 96px);
   }
 }
 

@@ -268,7 +268,7 @@ import "../components/menu/portalPublico.css";
     transform: none;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1024px) {
     .mapa-layout {
       grid-template-columns: 1fr;
     }
@@ -278,7 +278,41 @@ import "../components/menu/portalPublico.css";
     }
 
     .mapa-lista {
-      max-height: none;
+      max-height: 460px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mapa-seccion {
+      padding: 22px 0 36px;
+    }
+
+    .mapa-contenedor {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    .mapa-search-box input,
+    .mapa-search-box select {
+      flex: 1 1 100%;
+      width: 100%;
+      min-width: 0;
+      font-size: 16px;
+      min-height: 46px;
+    }
+
+    .mapa-search-box button {
+      width: 100%;
+      min-height: 46px;
+    }
+
+    #mapa {
+      height: clamp(300px, 52dvh, 400px);
+      border-radius: 12px;
+    }
+
+    .mapa-lista {
+      max-height: 400px;
     }
   }
 </style>

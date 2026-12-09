@@ -150,7 +150,7 @@
 /* Grid */
 .grid-propiedades {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr));
     gap: 1.25rem;
 }
 
@@ -349,10 +349,13 @@
 .btn-favorito:hover { background: #ef4444; color: #fff; }
 .btn-favorito.guardado { background: #ef4444; color: #fff; }
 
-@media (max-width: 600px) {
-    .filtros-bar { flex-direction: column; }
-    .filtro-group { min-width: 100%; }
-    .btn-buscar { width: 100%; justify-content: center; }
+@media (max-width: 640px) {
+    .filtros-bar { flex-direction: column; padding: 1rem; }
+    .filtro-group { flex: 1 1 100%; min-width: 0; width: 100%; }
+    .filtro-input { font-size: 16px; height: 44px; }
+    .btn-buscar { width: 100%; height: 44px; justify-content: center; }
+    .grid-propiedades { grid-template-columns: 1fr; }
+    .modal-detalles { grid-template-columns: 1fr; }
 }
 </style>
 

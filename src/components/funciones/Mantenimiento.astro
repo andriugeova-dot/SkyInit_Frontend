@@ -29,7 +29,7 @@ const textos = {
       <button type="button" class="tr-filtro" data-filtro="finalizados" role="tab" aria-selected="false">Finalizados</button>
     </div>
   )}
-  <div class="fn-grid" id="mantLista" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr))"></div>
+  <div class="fn-grid" id="mantLista" style="grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))"></div>
 
   <dialog class="fn-modal" id="dlgMant">
     <div class="fn-modal-cuerpo">
@@ -53,6 +53,9 @@ const textos = {
   .mant-paso span.ok { background:#dcefe3; color:#1b6e3c; font-weight:600; }
   .mant-check { display:flex !important; align-items:center; gap:8px; font-weight:400 !important; }
   .mant-check input { width:auto; }
+  @media (max-width:640px){
+    .mant-card .fn-acciones .fn-btn { flex:1 1 auto; justify-content:center; }
+  }
 </style>
 
 <script>

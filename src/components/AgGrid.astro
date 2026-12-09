@@ -6,15 +6,37 @@ const cabecera = JSON.stringify(headers);
 const accionesConfig = JSON.stringify(acciones);
 ---
 
-<div class="container">
+<div class="ag-grid-wrap">
 <div class="ag-grid-instance"
-    style="height: 500px; width: 100%;"
     data-datos={lista}
     data-cabecera={cabecera}
     data-acciones={accionesConfig}
     data-recurso={recurso}
     >
 </div>
+
+<style is:global>
+    .ag-grid-wrap {
+        width: 100%;
+        max-width: 100%;
+    }
+    .ag-grid-instance {
+        width: 100%;
+        height: clamp(380px, 64dvh, 520px);
+    }
+    @media (max-width: 640px) {
+        .ag-grid-instance {
+            height: clamp(360px, 68dvh, 480px);
+        }
+        .ag-grid-wrap .ag-paging-panel {
+            flex-wrap: wrap;
+            height: auto;
+            padding: 8px;
+            gap: 6px;
+            justify-content: center;
+        }
+    }
+</style>
 
 <script>
     import {createGrid,ModuleRegistry, AllEnterpriseModule} from "ag-grid-enterprise";
@@ -73,8 +95,11 @@ const accionesConfig = JSON.stringify(acciones);
             },
         }] : [];
 
-        const gridOptions = {
-            statusBar:{
+        const esMovil = window.matchMedia("(max-width: 640px)").matches;
+        const esPantallaCompacta = window.matchMedia("(max-width: 1024px)").matches;
+
+        const gridOptions: any = {
+            statusBar: esMovil ? undefined : {
                             statusPanels:[{
                             statusPanel:'agSelectedRowCountComponent',
                             align:'left'
@@ -95,14 +120,15 @@ const accionesConfig = JSON.stringify(acciones);
                     },
 
                     defaultColDef: {
-                            flex: 1,
+                            minWidth: 130,
+                            flex: esPantallaCompacta ? undefined : 1,
                             filter: true,
-                            floatingFilter:true,
+                            floatingFilter: !esMovil,
                             enableRowGroup:true,
                             enableValue:true,
                         },
 
-                    sideBar:{
+                    sideBar: esPantallaCompacta ? false : {
                         toolPanels:[{
                             id: 'columns',
                             labelDefault: 'Columnas',
@@ -118,7 +144,6 @@ const accionesConfig = JSON.stringify(acciones);
                             toolPanel: 'agFiltersToolPanel',
                         }
                         ],
-                        defaultToolPanel: 'columns',
                     },
 
                     enableRangeSelection: true,

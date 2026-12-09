@@ -117,3 +117,10 @@
     .form-msg { font-size: 0.85rem; margin: 0.75rem 0 0; }
     .form-msg.ok { color: #166534; }
     .form-msg.err { color: #b91c1c; }
+
+    @media (max-width: 640px) {
+      .card { padding: 1.1rem; }
+      .row-2 { grid-template-columns: 1fr; }
+      input { font-size: 16px; min-height: 44px; }
+      .btn { width: 100%; min-height: 44px; }
+    }

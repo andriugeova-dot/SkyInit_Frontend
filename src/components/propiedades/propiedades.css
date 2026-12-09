@@ -100,26 +100,6 @@ nav a:hover {
     cursor: pointer;
 }
 
-@media (max-width: 900px) {
-    nav {
-        position: absolute;
-        top: 65px;
-        right: 0;
-        background: #2e7d32;
-        flex-direction: column;
-        width: 240px;
-        display: none;
-    }
-
-    nav.active {
-        display: flex;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-}
-
 /* HERO - TEXTO PRINCIPAL */
 .hero-inner {
     display: flex;
@@ -281,7 +261,7 @@ nav a:hover {
 
 .titulo-destacadas {
     font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
     color: #1a1a1a;
     margin: 0;
     line-height: 1.1;
@@ -308,7 +288,7 @@ nav a:hover {
     width: 100%;
     padding: 0 30px 30px 30px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 28px;
 }
 
@@ -494,6 +474,56 @@ nav a:hover {
 
     .search-box button {
         height: 46px;
+    }
+}
+
+@media (max-width: 640px) {
+    .properties {
+        padding: 0 16px 24px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .header-destacadas {
+        padding: 28px 16px 18px;
+        gap: 14px;
+    }
+
+    .search-box input,
+    .search-box select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .search-box button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .modal-content-propiedad {
+        width: calc(100vw - 24px);
+        max-height: 90dvh;
+    }
+
+    .modal-detalles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-agente,
+    .modal-constructora {
+        min-width: 0;
+    }
+
+    .modal-box {
+        width: calc(100vw - 24px);
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+
+    .pag-btn {
+        min-height: 40px;
+        min-width: 40px;
     }
 }
 

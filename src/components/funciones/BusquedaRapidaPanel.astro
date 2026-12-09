@@ -204,6 +204,31 @@
     font-size: 0.74rem;
     color: #64748b;
   }
+  @media (max-width: 640px) {
+    .cmd-fab {
+      right: 14px;
+      bottom: 14px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      justify-content: center;
+    }
+    .cmd-fab span,
+    .cmd-fab kbd {
+      display: none;
+    }
+    .cmd-modal {
+      top: 8dvh;
+      width: calc(100vw - 20px);
+      max-height: 82dvh;
+    }
+    .cmd-head input {
+      font-size: 16px;
+    }
+    .cmd-foot {
+      display: none;
+    }
+  }
 </style>
 
 <script>

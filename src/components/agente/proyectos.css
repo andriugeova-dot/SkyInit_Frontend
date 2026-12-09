@@ -83,7 +83,7 @@
 /* Grid */
 .proy-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 1.25rem;
 }
 
@@ -287,7 +287,9 @@ button:disabled { opacity: 0.65; cursor: not-allowed; }
 
 /* Responsive */
 @media (max-width: 640px) {
-    .form-grid { grid-template-columns: 1fr; }
+    .form-grid,
+    .proy-grid { grid-template-columns: 1fr; }
     .page-header { flex-direction: column; }
-    .filtros select { flex: 1 1 100%; width: 100%; }
+    .filtros input,
+    .filtros select { flex: 1 1 100%; width: 100%; min-width: 0; font-size: 16px; }
 }

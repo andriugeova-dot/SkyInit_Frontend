@@ -616,6 +616,10 @@ body:has(.sidebar.constructora[data-rol="Trabajador"]) {
 }
 
 @media (max-width: 640px) {
+  .pl-page {
+    gap: 16px;
+  }
+
   .pl-hero {
     padding: 18px 18px;
   }
@@ -624,8 +628,27 @@ body:has(.sidebar.constructora[data-rol="Trabajador"]) {
     font-size: 1.4rem;
   }
 
+  .pl-hero-acc {
+    width: 100%;
+  }
+
+  .pl-hero-acc .pl-hero-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
   .pl-card {
     padding: 16px;
+  }
+
+  .pl-card-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pl-grid-2,
+  .pl-grid-3 {
+    grid-template-columns: 1fr;
   }
 }
 

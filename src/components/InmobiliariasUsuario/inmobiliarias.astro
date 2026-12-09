@@ -337,7 +337,7 @@ const ciudadesUnicas: string[] = Array.from(
 
     .properties {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
         gap: 28px;
         padding-bottom: 16px;
     }
@@ -604,5 +604,44 @@ const ciudadesUnicas: string[] = Array.from(
         font-size: 0.84rem;
         color: #4b5563;
         margin-left: 8px;
+    }
+
+    @media (max-width: 640px) {
+        .resultados-section {
+            padding: 24px 16px 36px;
+        }
+
+        .properties {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .modal-overlay {
+            padding: 12px;
+        }
+
+        .modal-box {
+            max-height: 90dvh;
+            border-radius: 16px;
+        }
+
+        .modal-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .modal-logo-img,
+        .modal-logo-placeholder {
+            width: 64px;
+            height: 64px;
+        }
+
+        .pag-info {
+            width: 100%;
+            margin-left: 0;
+            margin-top: 6px;
+            text-align: center;
+        }
     }
 </style>

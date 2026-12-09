@@ -1,0 +1,37 @@
+/* Base responsive compartida para el portal público y paneles por rol */
+:root {
+  --bp-mobile: 640px;
+  --bp-tablet: 1024px;
+  --sidebar-w-desktop: 250px;
+  --sidebar-w-tablet: 76px;
+  --mobile-topbar-h: 56px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  min-width: 0;
+}
+
+body.sidebar-lock {
+  overflow: hidden;
+}
+
+:where(img, video, svg, canvas) {
+  max-width: 100%;
+}
+
+:where(dialog) {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+}

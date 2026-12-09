@@ -90,6 +90,10 @@ nav {
 
 .menu-toggle {
     display: none;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 0;
     font-size: 26px;
     cursor: pointer;
 }
@@ -629,25 +633,101 @@ nav {
 }
 
 /* RESPONSIVE */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+    .topbar {
+        padding: 12px 18px;
+    }
+
     nav {
         position: absolute;
-        top: 65px;
-        right: 0;
-        background: #2e7d32;
+        top: calc(100% + 8px);
+        right: 12px;
+        background: #1b5e20;
+        border: 1px solid rgba(165, 214, 167, 0.28);
+        border-radius: 14px;
+        box-shadow: 0 18px 42px rgba(10, 38, 16, 0.36);
+        padding: 12px;
         flex-direction: column;
-        width: 240px;
+        align-items: stretch;
+        gap: 4px;
+        width: min(320px, calc(100vw - 24px));
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
         display: none;
+        z-index: 1100;
     }
 
         nav.active {
             display: flex;
         }
 
-    .menu-toggle {
-        display: block;
-    }
+        nav > a {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 9px;
+            width: 100%;
+        }
 
+        nav > a.btn-registrar {
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        nav > a.nav-campana {
+            width: 100%;
+            height: 44px;
+            border-radius: 9px;
+            display: flex;
+            justify-content: flex-start;
+            padding: 0 14px;
+            gap: 10px;
+        }
+
+        nav > a.nav-campana::after {
+            content: "Notificaciones";
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        nav > a.nav-campana .nav-campana-n {
+            position: static;
+            margin-left: auto;
+        }
+
+        nav .user-profile {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            padding-top: 8px;
+            margin-top: 4px;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        nav .user-menu {
+            position: static;
+            width: 100%;
+            margin-top: 8px;
+            box-shadow: none;
+        }
+
+    .menu-toggle {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 900px) {
     .hero h1 {
         font-size: 28px;
     }
@@ -693,7 +773,7 @@ nav {
 
 .titulo-destacadas {
     font-family: 'Playfair Display', serif; /* La misma fuente de tu Hero */
-    font-size: 2.8rem;
+    font-size: clamp(1.75rem, 4.5vw, 2.8rem);
     color: #1a1a1a;
     margin: 0;
     line-height: 1.1;
@@ -771,7 +851,7 @@ nav {
 
 .titulo-servicios {
     font-family: 'Playfair Display', serif; /* Manteniendo la tipografía elegante */
-    font-size: 2.5rem;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
     color: white;
     margin: 0 0 15px 0;
 }
@@ -787,7 +867,7 @@ nav {
 /* GRID DE SERVICIOS */
 .servicios-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 30px; /* Un poco más de aire entre tarjetas */
     max-width: 1200px;
     margin: 60px auto 0 auto; /* Separación superior dentro del mismo contenedor */
@@ -1016,6 +1096,20 @@ nav {
     height: 35px;
     fill: white;
 }
+
+@media (max-width: 640px) {
+    .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .whatsapp-icon {
+        width: 28px;
+        height: 28px;
+    }
+}
 .modal-overlay {
     display: none;
     position: fixed;
@@ -1126,3 +1220,43 @@ nav a.nav-campana { position: relative; display: inline-grid; place-items: cente
 .aviso-emergente span { display: grid; gap: 2px; min-width: 0; }
 .aviso-emergente small { color: #6b7280; overflow-wrap: anywhere; }
 .aviso-emergente button { border: 0; background: none; color: #9ca3af; cursor: pointer; padding: 2px; }
+
+@media (max-width: 640px) {
+    .header-destacadas {
+        padding: 28px 16px 18px;
+        gap: 12px;
+    }
+
+    .carousel-flecha {
+        width: 36px;
+        height: 36px;
+    }
+
+    .servicios-section {
+        padding: 52px 16px;
+        margin-top: 48px;
+    }
+
+    .servicio-card {
+        padding: 26px 20px;
+    }
+
+    .contacto-texto {
+        min-width: 0;
+    }
+
+    .modal-detalles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-agente,
+    .modal-constructora {
+        min-width: 0;
+    }
+
+    .modal-box {
+        width: calc(100vw - 24px);
+        max-height: 90dvh;
+        overflow-y: auto;
+    }
+}

@@ -394,27 +394,6 @@ function esc(v: unknown): string { return String(v ?? "").replace(/[&<>"']/g, (c
             // Render inicial
             irAPaginaProyectos();
 
-            // ── MENÚS ────────────────────────────────────────────────────────────────
-            document
-                .getElementById("menuToggle")
-                ?.addEventListener("click", () => {
-                    document.getElementById("menu")?.classList.toggle("active");
-                });
-            document
-                .getElementById("profilePic")
-                ?.addEventListener("click", () => {
-                    document
-                        .getElementById("user-menu")
-                        ?.classList.toggle("active");
-                });
-            document
-                .getElementById("btnLogout")
-                ?.addEventListener("click", async (e) => {
-                    e.preventDefault();
-                    await fetch("/api/logout", { method: "POST" });
-                    window.location.href = "/login";
-                });
-
             // Fondo del hero
             const heroImages = [
                 "https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=2000&h=1125&q=80",

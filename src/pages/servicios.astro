@@ -477,10 +477,6 @@ document.addEventListener('DOMContentLoaded', () => {
         abrirSolicitudPendiente();
     });
 
-    document.getElementById('menuToggle')?.addEventListener('click', () => {
-        document.getElementById('menu')?.classList.toggle('active');
-    });
-
     document.querySelectorAll('.modal-overlay').forEach((overlay) => {
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) overlay.classList.remove('active');
@@ -689,7 +685,7 @@ header::before {
 
 .section-title {
     font-family: 'Playfair Display', serif;
-    font-size: 2.4rem;
+    font-size: clamp(1.65rem, 4.5vw, 2.4rem);
     color: #1a1a1a;
     margin: 0;
     line-height: 1.15;
@@ -809,7 +805,7 @@ a.grupo-header:hover .grupo-ver-mas {
     margin: 0 auto;
     padding: 0 30px 70px 30px;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
     gap: 25px;
 }
 
@@ -1354,6 +1350,88 @@ a.proveedor-chip:hover {
 
 .btn-confirm:hover {
     background: var(--verde-oscuro);
+}
+
+@media (max-width: 640px) {
+    .contenedor {
+        padding: 0 16px;
+    }
+
+    .section-header {
+        padding: 30px 0 20px;
+    }
+
+    .grid {
+        padding: 0 16px 48px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .grupo-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 14px;
+    }
+
+    .grupo-nombre {
+        white-space: normal;
+        font-size: 1.1rem;
+    }
+
+    .grupo-ver-mas {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .card-bottom {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .card-bottom button,
+    .card-bottom .btn-login-required {
+        flex: 1 1 160px;
+        min-height: 44px;
+    }
+
+    .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+    }
+
+    .modal-overlay {
+        padding: 12px;
+    }
+
+    .modal-content {
+        max-height: 90dvh;
+        border-radius: 14px;
+    }
+
+    .modal-header {
+        padding: 20px 44px 14px 18px;
+    }
+
+    .modal-body {
+        padding: 16px 18px 22px;
+    }
+
+    .modal-body textarea {
+        font-size: 16px;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+
+    .modal-footer .btn-secondary,
+    .modal-footer .btn-confirm {
+        width: 100%;
+        min-height: 44px;
+    }
 }
 
 </style>

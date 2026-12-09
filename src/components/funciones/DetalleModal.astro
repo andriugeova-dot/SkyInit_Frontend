@@ -52,6 +52,13 @@ import "./funciones.css";
   .det-pin { width:26px; height:26px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); border:2px solid #fff; background:var(--fn-acc); box-shadow:0 2px 6px rgba(0,0,0,.4); }
   [data-detalle] { cursor:pointer; }
   @media (max-width:760px){ .det-top { grid-template-columns:1fr; } }
+  @media (max-width:640px){
+    .det { width:calc(100vw - 16px); max-height:92dvh; }
+    #detMapa { height:220px; }
+    .det-flecha { width:34px; height:34px; }
+    .det-acciones { display:flex; flex-wrap:wrap; gap:8px; }
+    .det-acciones .fn-btn { flex:1 1 100%; justify-content:center; }
+  }
 </style>
 
 <script>

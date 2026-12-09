@@ -130,3 +130,20 @@
     color: #888;
     font-weight: 500;
 }
+
+@media (max-width: 640px) {
+    .mini-proyecto-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .paginacion-container {
+        padding: 24px 12px 36px;
+    }
+
+    .pag-btn {
+        min-height: 40px;
+        padding: 8px 12px;
+    }
+}

@@ -94,6 +94,9 @@ import "../funciones/funciones.css";
 
   .cal-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    max-width: 100%;
   }
 
   .cal {
@@ -118,6 +121,10 @@ import "../funciones/funciones.css";
 
   .cal-cab:first-child {
     border-left: 0;
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #f6f7f9;
   }
 
   .cal-cab--hoy {
@@ -132,6 +139,10 @@ import "../funciones/funciones.css";
     padding: 4px 6px;
     border-top: 1px solid var(--fn-line);
     font-variant-numeric: tabular-nums;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
   }
 
   .cal-celda {
@@ -250,6 +261,23 @@ import "../funciones/funciones.css";
 
   .cal-det-datos i {
     color: var(--fn-acc);
+  }
+
+  @media (max-width: 640px) {
+    .cal-usuario-head .fn-acciones {
+      width: 100%;
+    }
+    .cal-usuario-head .fn-acciones > * {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+    .cal-barra {
+      align-items: stretch;
+    }
+    .cal {
+      grid-template-columns: 48px repeat(7, minmax(104px, 1fr));
+      min-width: 776px;
+    }
   }
 </style>
 

@@ -176,6 +176,7 @@ import "../funciones/panelUnificado.css";
     Servicio: string;
     Estado: string | null;
     Fecha: string | null;
+    FechaSolicitud?: string | null;
     FechaFinalizacion?: string | null;
     Notas: string | null;
   }
@@ -376,8 +377,8 @@ import "../funciones/panelUnificado.css";
         return estItem.includes(estFiltro);
       })
       .sort((a, b) => {
-        const ta = new Date(a.FechaSolicitud ?? 0).getTime();
-        const tb = new Date(b.FechaSolicitud ?? 0).getTime();
+        const ta = new Date(a.Fecha ?? a.FechaSolicitud ?? 0).getTime();
+        const tb = new Date(b.Fecha ?? b.FechaSolicitud ?? 0).getTime();
         return orden === "asc" ? ta - tb : tb - ta;
       });
 
@@ -571,7 +572,7 @@ import "../funciones/panelUnificado.css";
     };
     const lineas = [
       ["ID", "Usuario", "Servicio", "Estado", "Fecha solicitud", "Fecha finalización", "Notas"].map(celda).join(","),
-      ...rows.map((r) => [r.SolicitudID, r.Usuario, r.Servicio, r.Estado ?? "", r.FechaSolicitud ?? "", r.FechaFinalizacion ?? "", r.Notas ?? ""].map(celda).join(",")),
+      ...rows.map((r) => [r.SolicitudID, r.Usuario, r.Servicio, r.Estado ?? "", r.Fecha ?? r.FechaSolicitud ?? "", r.FechaFinalizacion ?? "", r.Notas ?? ""].map(celda).join(",")),
     ];
     const blob = new Blob(["\uFEFF" + lineas.join("\r\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
@@ -653,4 +654,25 @@ import "../funciones/panelUnificado.css";
   border-radius: 14px;
   padding: 1rem;
 }
+
+  @media (max-width: 640px) {
+    .table th, .table td {
+      padding: 0.65rem 0.7rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .pagination-controls {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.85rem;
+    }
+    .filter-bar {
+      padding: 0.85rem;
+    }
+    .filter-bar .form-control,
+    .filter-bar .form-select {
+      font-size: 16px;
+    }
+  }
 </style>
